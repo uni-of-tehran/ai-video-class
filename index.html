@@ -2,229 +2,321 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ثبت‌نام دوره‌ی ویدئوسازی با هوش مصنوعی</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
+<title>ثبت‌نام دوره‌ی تولید محتوا با هوش مصنوعی</title>
+<meta name="description" content="انجمن علمی عکاسی دانشکده هنرهای زیبا، دانشگاه تهران. فرم ثبت‌نام دوره.">
+<meta property="og:title" content="ثبت‌نام دوره‌ی تولید محتوا با هوش مصنوعی">
+<meta property="og:description" content="انجمن علمی عکاسی دانشکده هنرهای زیبا، دانشگاه تهران">
+<meta name="theme-color" content="#434e54">
 <link rel="stylesheet" href="fonts.css">
 <style>
-:root{color-scheme:light dark;
-  --bg:light-dark(#ffffff,#1c0a14);--ink:light-dark(#2a0a1c,#fbeef2);--soft:light-dark(#6d4a5b,#d0aebc);
-  --line:light-dark(#cdb6c0,#6a4456);--field:light-dark(#ffffff,#2a1220);--tint:light-dark(#fbe6ec,#48152a);
-  --accent:light-dark(#a3123f,#ff8fa6);--btn:light-dark(#a3123f,#c92850);--focus:light-dark(#0c8a88,#4fd0cb)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--ink:#20292d;--h:64px;--a:0deg}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 'Yekan Bakh Web',Tahoma,sans-serif;overflow-x:clip}
-body *{word-spacing:.17em}
-.page{display:grid;grid-template-columns:minmax(0,1fr)}
-figure{margin:0;position:relative;height:34vh;min-height:220px}
-canvas{display:block;width:100%;height:100%}
-figcaption{position:absolute;inset-inline:0;bottom:0;padding:8px 20px;background:#2a0a1c;color:#fff;font-size:15px}
-main{padding:28px 20px 48px;width:100%;max-width:680px;margin-inline:auto}
-h1{font:400 clamp(30px,5.2vw,46px)/1.25 'Yekan Bakh Fat Web','Yekan Bakh Web',Tahoma,sans-serif;margin:0 0 6px;text-wrap:balance}
-.place{margin:0 0 28px;color:var(--soft)}
-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px}
-.wide{grid-column:1/-1}
-label.t,legend{display:block;font-weight:700;padding:0;margin-bottom:6px}
-.opt{font-weight:400;color:var(--soft)}
-input:not([type=radio]),select,textarea{width:100%;min-height:50px;padding:10px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink);font:inherit}
-textarea{min-height:92px;resize:vertical;display:block}
-#phone{direction:ltr;text-align:right}
-fieldset{border:0;margin:0;padding:0}
-.picks{display:grid;gap:10px}
-.three{grid-template-columns:repeat(3,minmax(0,1fr))}
-.picks label{display:flex;align-items:center;gap:12px;min-height:52px;padding:10px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--field);cursor:pointer}
-.picks input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--btn)}
-.picks label:has(:checked){border-color:var(--accent);background:var(--tint)}
-:is(input,select,textarea,button):focus-visible,.picks label:has(:focus-visible){outline:3px solid var(--focus);outline-offset:2px}
-.picks input:focus-visible,#done:focus{outline:0}
-.err{margin:6px 0 0;color:var(--accent);font-size:15px;font-weight:500}
+html{background:#46525a}
+body{margin:0;color:#fff;font:18px/1.7 'Yekan Bakh Web',Tahoma,sans-serif;overflow-x:hidden}
+body *{word-spacing:.15em}
+h1,h2,p{margin:0}
+h1,h2{font-weight:500;line-height:1.35;text-wrap:balance}
+h1{font-size:clamp(30px,10.8vw,55px);line-height:1.25}
+h2{font-size:clamp(25px,7vw,36px)}
+:is(h1,h2):focus{outline:0}
+
+/* the room: slate to sage, one soft light that moves on with every answer */
+.room{position:fixed;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(205deg,#343d43,#47545a 48%,#56656a)}
+.light{position:absolute;left:-70vmax;top:-70vmax;width:140vmax;height:140vmax;border-radius:50%;background:radial-gradient(closest-side,rgb(150 170 166/.62),rgb(136 156 153/.34) 45%,transparent);transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.room::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(transparent 62%,rgb(32 41 46/.62))}
+.room::after{content:"";position:absolute;inset:0;opacity:.13;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* glass */
+.glass{position:relative;border:0;color:#fff;font:inherit;background:linear-gradient(rgb(28 38 43/.6),rgb(34 45 50/.67) 74%,rgb(160 180 177/.24));
+  box-shadow:0 0 0 1px rgb(28 38 43/.5),inset 0 -8px 14px rgb(225 238 236/.1),0 16px 28px -8px rgb(20 28 32/.42);transition:transform .25s cubic-bezier(.2,.8,.3,1),box-shadow .25s,background .25s,color .2s}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;background:linear-gradient(var(--a),#eef6f6,rgb(255 255 255/.16) 32%,rgb(255 255 255/.16) 68%,#fff);
+  -webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+button.glass,label.glass{cursor:pointer}
+:is(button,label).glass:active{transform:scale(.96)}
+@media(hover:hover){:is(button,label).glass:hover{box-shadow:0 0 0 1px rgb(28 38 43/.5),inset 0 -16px 30px rgb(235 246 244/.3),0 18px 32px -8px rgb(20 28 32/.5)}}
+:is(button,a):focus-visible,label:has(:focus-visible){outline:2px solid #fff;outline-offset:4px}
+
+/* one line of the page never moves: the question sits above it, the answer and the arrow below */
+.app{min-height:var(--vh,100dvh);display:grid;grid-template-rows:1fr auto;padding:24px}
+.app>*{width:100%}
+form,#done{display:grid;align-content:start;justify-content:center;grid-template-columns:minmax(0,330px) var(--h);grid-template-rows:minmax(min-content,calc(var(--vh,100dvh)*var(--line,.47) - 24px)) auto auto;column-gap:12px}
+.first{--line:.35}
+.step{display:contents}
+.head{grid-area:1/1/2/3;align-self:end;text-align:center;padding-bottom:26px}
+.head p{margin-top:8px;color:#f1f5f4}
+.ctl{grid-area:3/1;display:grid;gap:10px;align-content:start}
+.pill{display:grid;place-items:center;width:100%;min-height:var(--h);border-radius:calc(var(--h)/2);padding:8px 24px;font-size:20px;font-weight:500}
+.opt{min-height:54px;border-radius:27px;padding:8px 12px;font-size:18px;text-align:center;text-wrap:balance;line-height:1.5}
+/* first page: who is signing up, with the price; a student's card is asked for right under the choice */
+.fees{grid-area:2/1/3/3;display:grid;gap:10px;margin-bottom:22px}
+.fees>.opt{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;padding-inline:14px;font-size:17px;text-align:start}
+.fees>.opt b{margin-inline-start:auto;font-weight:500;font-size:16px}
+.fees>.opt i{width:20px;height:20px;border-radius:50%;border:1.5px solid;display:grid;place-items:center}
+.fees>.opt i::after{content:"";width:9px;height:5px;margin-top:-3px;border:solid;border-width:0 0 2px 2px;transform:rotate(-45deg) scale(0);transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.fees>.opt:has(:checked) i::after{transform:rotate(-45deg) scale(1)}
+.card{display:grid;gap:12px;padding:12px 14px 16px;border-radius:27px;background:rgb(24 32 36/.34);animation:in .45s cubic-bezier(.2,.8,.3,1) both}
+.card p{text-align:center;font-size:17px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pair .opt{min-height:50px;font-size:17px;padding-inline:8px}
+.opt input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
+.opt:has(:checked){background:#f1f6f5;color:var(--ink)}
+.field{padding:0;cursor:text}
+.field :is(input,textarea){display:block;width:100%;height:var(--h);padding:0 24px;border:0;border-radius:inherit;background:none;color:#fff;font:inherit;font-size:20px;text-align:center;caret-color:#fff;outline:0}
+.field textarea{height:124px;padding:18px 22px;line-height:1.6;resize:none;border-radius:32px}
+.field:has(textarea){border-radius:32px}
+.field:focus-within{box-shadow:0 0 0 1px rgb(28 38 43/.5),0 0 0 4px rgb(255 255 255/.32),inset 0 -12px 22px rgb(225 238 236/.16),0 16px 28px -8px rgb(20 28 32/.42)}
+#phone{direction:ltr;letter-spacing:.05em}
+::placeholder{color:#d3dcdb;opacity:1}
+.orb{grid-area:3/2;width:var(--h);height:var(--h);border-radius:50%;padding:0;z-index:1}
+.orb svg{position:absolute;inset:0;margin:auto;width:44%;height:44%;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .6s cubic-bezier(.3,1.4,.5,1),opacity .2s}
+.orb .tick{opacity:0;stroke-dasharray:1;stroke-dashoffset:1}
+.orb i{position:absolute;top:calc(50% - 3.500px);left:calc(50% - 3.500px + var(--x));width:7px;height:7px;border-radius:50%;background:currentColor;opacity:0;transition:opacity .2s}
+.orb.ready{background:#f1f6f5;color:var(--ink)}
+.err{grid-area:4/1/5/3;justify-self:center;margin-top:16px;padding:6px 18px;border-radius:20px;background:rgb(24 32 36/.78);font-size:16px;text-align:center}
 .err:empty{display:none}
-[aria-invalid=true]{border-color:var(--accent)!important}
-button{font:inherit;font-weight:700;min-height:44px;padding:8px 18px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
-button.main{width:100%;min-height:56px;border:0;background:var(--btn);color:#fff;font-size:19px}
-button:disabled{opacity:.6;cursor:progress}
-.why{margin:12px 0 0;color:var(--soft);font-size:15px}
-#done h2{font:400 30px/1.3 'Yekan Bakh Fat Web','Yekan Bakh Web',Tahoma,sans-serif;margin:0 0 8px}
-dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 20px;margin:20px 0 28px}
-dt{color:var(--soft)}dd{margin:0;font-weight:500;overflow-wrap:anywhere}
-.num{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
-@media(min-width:960px){
-  .page{grid-template-columns:minmax(0,56fr) minmax(0,44fr)}
-  figure{order:2;height:100vh;position:sticky;top:0}
-  main{padding:56px 48px}
-}
-@media(max-width:560px){form{grid-template-columns:minmax(0,1fr)}.three{grid-template-columns:minmax(0,1fr)}}
+
+/* sending: everything leaves, the round button comes to the middle */
+.sending :is(.head,.ctl,.err,.fees){opacity:0;transform:scale(.97);visibility:hidden;transition:opacity .3s,transform .3s,visibility 0s .3s}
+.sending~footer{opacity:0;visibility:hidden}
+.sending .orb{pointer-events:none;transition:transform .7s cubic-bezier(.3,.9,.3,1)}
+.sending .arrow{opacity:0}
+.sending .orb i{opacity:1;animation:dot 1s ease-in-out infinite;animation-delay:var(--w)}
+@keyframes dot{0%,60%,100%{transform:none}30%{transform:translateY(-9px)}}
+.sent .orb i{opacity:0;animation:none}
+.sent .tick,#done .tick{opacity:1;stroke-dashoffset:0;transition:stroke-dashoffset .45s .1s ease-out}
+
+.head,.ctl.list>*,.fees>.opt{animation:in .5s cubic-bezier(.2,.8,.3,1) both}
+.ctl.list>*,.fees>.opt{animation-delay:calc(var(--i,1)*45ms)}
+@keyframes in{from{opacity:0;transform:translateX(calc(var(--d,-1)*22px));filter:blur(6px)}}
+.nudge{animation:nudge .36s}
+@keyframes nudge{25%{transform:translateX(-7px)}60%{transform:translateX(5px)}}
+
+.frame{position:relative;width:min(100%,214px);aspect-ratio:1.586;border-radius:22px;justify-self:center}
+.frame :is(img,video){width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit}
+#delBtn{position:absolute;top:-10px;left:-10px;width:44px;height:44px;border-radius:50%;padding:0;font-size:22px;line-height:1;background:#36424a}
+#done .orb{grid-area:auto;display:block;margin:0 auto 14px}
+#done .body{grid-area:3/1/4/3;text-align:center}
+#done .pill{width:auto;margin:22px auto 0;min-height:54px;font-size:18px}
+.sum{line-height:1.8;overflow-wrap:anywhere}
+.sum bdi{display:block}
+.note{margin-top:12px;font-size:16px;color:#f1f5f4;text-wrap:balance}
+
+footer{display:flex;justify-content:space-between;align-items:end;gap:16px;min-height:52px;font-size:15px;line-height:1.6;color:#f1f5f4;transition:opacity .3s}
+.nav{display:flex;align-items:center;gap:14px;white-space:nowrap}
+#prev{min-height:44px;padding:0 6px;border:0;background:none;color:#fff;font:inherit;font-weight:500;cursor:pointer;text-decoration:underline;text-decoration-color:rgb(255 255 255/.45);text-underline-offset:7px}
+@media(min-width:700px) and (min-height:640px){:root{--h:76px}.app{padding:32px 40px}.head{padding-bottom:34px}.pill,.field input{font-size:22px}form,#done{column-gap:16px}}
+@media(max-height:520px){.app{padding-block:12px}.head{padding-bottom:14px}h1{font-size:34px}h2{font-size:24px}footer .org{display:none}footer{min-height:44px;justify-content:end}form,#done{--line:.34}.first{--line:.2}}
+@media(max-height:520px) and (min-width:600px){form,#done{grid-template-columns:minmax(0,520px) var(--h)}.ctl.list{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="page">
-  <figure>
-    <canvas id="pic" role="img" aria-label="تصویر کوه و سرو که با هر پاسخ واضح‌تر می‌شود"></canvas>
-    <figcaption>با هر پاسخ، تصویر یک قدم از نویز بیرون می‌آید.</figcaption>
-  </figure>
-  <main>
-    <h1>ثبت‌نام دوره‌ی ویدئوسازی با هوش مصنوعی</h1>
-    <p class="place">دانشگاه هنر تهران</p>
+<div class="room" aria-hidden="true"><div class="light" id="light"></div></div>
+<main class="app">
+  <form id="form" novalidate>
+    <div class="step">
+      <div class="head"><h1>تولید محتوا<br>با هوش مصنوعی</h1></div>
+      <div class="fees" id="fees" role="radiogroup" aria-label="نوع ثبت‌نام" aria-describedby="err">
+        <label class="glass pill opt"><input type="radio" name="type" value="دانشجوی عکاسی"><i></i><span>دانشجوی عکاسی</span><b>۷۰۰٬۰۰۰ تومان</b></label>
+        <label class="glass pill opt"><input type="radio" name="type" value="دانشجوی غیرعکاسی"><i></i><span>دانشجوی غیرعکاسی</span><b>۱٬۲۰۰٬۰۰۰ تومان</b></label>
+        <label class="glass pill opt"><input type="radio" name="type" value="غیردانشجو"><i></i><span>غیردانشجو</span><b>۱٬۵۰۰٬۰۰۰ تومان</b></label>
+        <div class="card" id="card" role="group" aria-labelledby="cardTitle" hidden>
+          <p id="cardTitle">عکس کارت دانشجویی</p>
+          <div class="glass frame" id="frame" hidden><video id="cam" playsinline muted hidden></video><img id="pic" alt="عکس کارت انتخاب‌شده" hidden><button class="glass" type="button" id="delBtn" aria-label="حذف عکس" hidden>×</button></div>
+          <div class="pair"><button class="glass pill opt" type="button" id="camBtn">گرفتن عکس</button><button class="glass pill opt" type="button" id="galBtn">انتخاب از گالری</button></div>
+          <input type="file" id="camFile" accept="image/*" capture="environment" hidden><input type="file" id="galFile" accept="image/*" hidden></div>
+      </div>
+      <div class="ctl"><button class="glass pill" id="start">ثبت‌نام</button></div>
+    </div>
+    <div class="step"><div class="head"><h2><label for="name">نام و نام خانوادگی</label></h2></div>
+      <div class="ctl"><div class="glass pill field"><input id="name" name="name" autocomplete="name" maxlength="80" enterkeyhint="next" aria-describedby="err"></div></div></div>
+    <div class="step"><div class="head"><h2><label for="phone">شماره‌ی موبایل</label></h2></div>
+      <div class="ctl"><div class="glass pill field"><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="09xxxxxxxxx" enterkeyhint="next" aria-describedby="err"></div></div></div>
+    <div class="step"><div class="head"><h2><label for="major">رشته‌ی تحصیلی</label></h2></div>
+      <div class="ctl"><div class="glass pill field"><input id="major" name="major" maxlength="80" enterkeyhint="next" aria-describedby="err"></div></div></div>
+    <div class="step"><div class="head"><h2 id="q4" tabindex="-1">مقطع</h2></div>
+      <div class="ctl list" role="radiogroup" aria-labelledby="q4" aria-describedby="err">
+        <label class="glass pill opt"><input type="radio" name="grade" value="کاردانی">کاردانی</label>
+        <label class="glass pill opt"><input type="radio" name="grade" value="کارشناسی">کارشناسی</label>
+        <label class="glass pill opt"><input type="radio" name="grade" value="کارشناسی ارشد">کارشناسی ارشد</label>
+        <label class="glass pill opt"><input type="radio" name="grade" value="دکترا">دکترا</label></div></div>
+    <div class="step"><div class="head"><h2 id="q5" tabindex="-1">در کدام دوره شرکت می‌کنید؟</h2></div>
+      <div class="ctl list" role="radiogroup" aria-labelledby="q5" aria-describedby="err">
+        <label class="glass pill opt"><input type="radio" name="course" value="دوره‌ی اول: تصویرسازی سینمایی">دوره‌ی اول: تصویرسازی سینمایی</label>
+        <label class="glass pill opt"><input type="radio" name="course" value="دوره‌ی دوم: ویدئوسازی حرفه‌ای">دوره‌ی دوم: ویدئوسازی حرفه‌ای</label>
+        <label class="glass pill opt"><input type="radio" name="course" value="هر دو دوره">هر دو دوره</label></div></div>
+    <div class="step"><div class="head"><h2 id="q6" tabindex="-1">چقدر با ابزارهای هوش مصنوعی کار کرده‌اید؟</h2></div>
+      <div class="ctl list" role="radiogroup" aria-labelledby="q6" aria-describedby="err">
+        <label class="glass pill opt"><input type="radio" name="skill" value="تازه شروع می‌کنم">تازه شروع می‌کنم</label>
+        <label class="glass pill opt"><input type="radio" name="skill" value="کمی کار کرده‌ام">کمی کار کرده‌ام</label>
+        <label class="glass pill opt"><input type="radio" name="skill" value="زیاد کار می‌کنم">زیاد کار می‌کنم</label></div></div>
+    <div class="step"><div class="head"><h2><label for="note">توضیح یا سؤالی دارید؟</label></h2></div>
+      <div class="ctl"><div class="glass field"><textarea id="note" name="note" maxlength="600" placeholder="اختیاری" aria-describedby="err"></textarea></div></div></div>
+    <button class="glass orb" id="next" aria-label="بعدی"><svg class="arrow" id="arrow" viewBox="0 0 24 24"><path d="M12 20.500v-17M4.500 11 12 3.500l7.500 7.500"/></svg><svg class="tick" viewBox="0 0 24 24"><path pathLength="1" d="m4 12.500 5.500 5.500L20 7"/></svg><i style="--x:12px"></i><i style="--x:0px;--w:.13s"></i><i style="--x:-12px;--w:.26s"></i></button>
+    <p class="err" id="err" role="alert"></p>
+  </form>
 
-    <form id="form" novalidate>
-      <div>
-        <label class="t" for="name">نام و نام خانوادگی</label>
-        <input id="name" name="name" autocomplete="name" maxlength="80" aria-describedby="e-name">
-        <p class="err" id="e-name"></p>
-      </div>
-      <div>
-        <label class="t" for="phone">شماره‌ی موبایل</label>
-        <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="09xxxxxxxxx" aria-describedby="e-phone">
-        <p class="err" id="e-phone"></p>
-      </div>
-      <div>
-        <label class="t" for="major">رشته‌ی تحصیلی</label>
-        <input id="major" name="major" maxlength="80" aria-describedby="e-major">
-        <p class="err" id="e-major"></p>
-      </div>
-      <div>
-        <label class="t" for="grade">مقطع</label>
-        <select id="grade" name="grade" aria-describedby="e-grade">
-          <option value="">انتخاب کنید</option>
-          <option>کاردانی</option><option>کارشناسی</option><option>کارشناسی ارشد</option><option>دکترا</option><option>دانشجو نیستم</option>
-        </select>
-        <p class="err" id="e-grade"></p>
-      </div>
-      <fieldset class="wide" id="course" aria-describedby="e-course">
-        <legend>در کدام دوره شرکت می‌کنید؟</legend>
-        <div class="picks">
-          <label><input type="radio" id="course1" name="course" value="دوره‌ی اول: تصویرسازی سینمایی">دوره‌ی اول: تصویرسازی سینمایی</label>
-          <label><input type="radio" id="course2" name="course" value="دوره‌ی دوم: ویدئوسازی حرفه‌ای">دوره‌ی دوم: ویدئوسازی حرفه‌ای</label>
-          <label><input type="radio" id="course3" name="course" value="هر دو دوره">هر دو دوره</label>
-        </div>
-        <p class="err" id="e-course"></p>
-      </fieldset>
-      <fieldset class="wide" id="skill" aria-describedby="e-skill">
-        <legend>چقدر با ابزارهای هوش مصنوعی کار کرده‌اید؟</legend>
-        <div class="picks three">
-          <label><input type="radio" id="skill1" name="skill" value="تازه شروع می‌کنم">تازه شروع می‌کنم</label>
-          <label><input type="radio" id="skill2" name="skill" value="کمی کار کرده‌ام">کمی کار کرده‌ام</label>
-          <label><input type="radio" id="skill3" name="skill" value="زیاد کار می‌کنم">زیاد کار می‌کنم</label>
-        </div>
-        <p class="err" id="e-skill"></p>
-      </fieldset>
-      <div class="wide">
-        <label class="t" for="note">توضیح یا سؤال <span class="opt">(اختیاری)</span></label>
-        <textarea id="note" name="note" maxlength="600"></textarea>
-      </div>
-      <div class="wide">
-        <button class="main" id="send">ثبت‌نام</button>
-        <p class="err" id="e-send" role="alert"></p>
-        <p class="why">این اطلاعات فقط برای هماهنگی دوره گرفته می‌شود.</p>
-      </div>
-    </form>
+  <section id="done" hidden>
+    <div class="head"><span class="glass orb" aria-hidden="true"><svg class="tick" viewBox="0 0 24 24"><path pathLength="1" d="m4 12.500 5.500 5.500L20 7"/></svg></span><h2 id="doneTitle" tabindex="-1">ثبت‌نام انجام شد</h2></div>
+    <div class="body"><p class="sum" id="sum"></p><p class="note">اگر چیزی اشتباه است، با همین شماره دوباره ثبت‌نام کنید؛ آخرین ثبت‌نام شما حساب می‌شود.</p><button class="glass pill" id="again" type="button">ثبت‌نام نفر بعدی</button></div>
+  </section>
 
-    <section id="done" tabindex="-1" hidden>
-      <h2>ثبت‌نام انجام شد</h2>
-      <p>اگر چیزی را اشتباه وارد کرده‌اید، با همین شماره دوباره ثبت‌نام کنید؛ آخرین ثبت‌نام شما حساب می‌شود.</p>
-      <dl id="sum"></dl>
-      <button id="again">ثبت‌نام نفر بعدی</button>
-    </section>
-  </main>
-</div>
+  <footer><p class="org">انجمن علمی عکاسی<br>دانشکده هنرهای زیبا، دانشگاه تهران</p><div class="nav" id="nav" hidden><button id="prev" type="button">قبلی</button><span id="count"></span></div></footer>
+  <p id="say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></p>
+  <noscript><a style="color:#fff" href="https://docs.google.com/forms/d/e/1FAIpQLSe-vWh3uFB8Fk6BOb-abDPKPa-cxuLQ2CzE9AYP_gm8ia0KIw/viewform">ثبت‌نام در فرم گوگل</a></noscript>
+</main>
 
 <script>
 {
 const $ = id => document.getElementById(id);
-const form = $('form'), fields = ['name','phone','major','grade','course','skill'];
-const value = f => (form.elements[f].value || '').trim();
+const form = $('form'), orb = $('next'), root = document.documentElement;
+const calm = matchMedia('(prefers-reduced-motion: reduce)'), coarse = matchMedia('(pointer: coarse)');
+const wait = ms => new Promise(r => setTimeout(r, calm.matches ? Math.min(ms, 200) : ms));
+const fa = n => n.toLocaleString('fa-IR');
+
+/* where the student cards are stored (a Google Apps Script address); while it is empty the page does not ask for the student card */
+const PHOTOS = '';
+const fields = ['type', 'name', 'phone', 'major', 'grade', 'course', 'skill', 'note'];
+const steps = [...form.querySelectorAll('.step')], LAST = steps.length - 1;
+const ask = {type: 'یکی از سه گزینه را انتخاب کنید.', name: 'نام و نام خانوادگی را بنویسید.', phone: 'شماره باید ۱۱ رقم باشد و با ۰۹ شروع شود.', major: 'رشته‌ی تحصیلی را بنویسید.', grade: 'مقطع را انتخاب کنید.', course: 'یکی از دوره‌ها را انتخاب کنید.', skill: 'یکی از گزینه‌ها را انتخاب کنید.'};
+document.querySelectorAll('.list,.fees').forEach(l => [...l.children].forEach((c, i) => c.style.setProperty('--i', i + 1)));
+
+/* the light: its place shows how far along the form is, and it leans towards the pointer */
+let at = 0, lean = [0, 0];
+function shine(k = at / LAST) {
+  $('light').style.transform = `translate(${(k * 100 + lean[0] * 9).toFixed(1)}vw,${(66 + k * 22 + lean[1] * 9).toFixed(1)}vh)`;
+}
+addEventListener('pointermove', e => {
+  lean = [e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1]; shine(done() ? 1 : undefined);
+  root.style.setProperty('--a', (lean[0] * 38).toFixed(0) + 'deg');
+}, {passive: true});
+const done = () => !$('done').hidden;
+
 const latin = s => s.replace(/[۰-۹]/g, d => d.charCodeAt(0) - 1776).replace(/[٠-٩]/g, d => d.charCodeAt(0) - 1632);
 const mobile = s => {
   const n = latin(s).replace(/[^\d]/g, '').replace(/^(0098|98)(?=9\d{9}$)/, '0').replace(/^9(?=\d{9}$)/, '09');
   return /^09\d{9}$/.test(n) ? n : '';
 };
-const timeout = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no({code: 'timeout'}), ms))]);
+const type = () => form.elements.type.value, student = () => type().startsWith('دانشجو');
+/* what the first page already tells is filled in, not asked again */
+const known = f => f === 'major' && type() === 'دانشجوی عکاسی' ? 'عکاسی' : f === 'grade' && type() === 'غیردانشجو' ? 'دانشجو نیستم' : '';
+const path = () => steps.map((_, i) => i).filter(i => !known(fields[i]));
+const value = f => known(f) || (form.elements[f].value || '').trim();
+const cardMissing = () => PHOTOS && student() && !photo.data;
+const valid = i => { const f = fields[i]; if (!ask[f]) return true; const v = value(f); return f === 'type' ? !!v && !cardMissing() : f === 'phone' ? !!mobile(v) : f === 'name' ? v.length > 2 : !!v; };
+const tell = text => { $('err').textContent = text; };
+const why = i => i === 0 && type() ? 'عکس کارت دانشجویی را اضافه کنید.' : ask[fields[i]];
+const glow = () => orb.classList.toggle('ready', valid(at));
+
+function show(i, error) {
+  const typing = document.activeElement?.matches('input:not([type=radio],[type=file]),textarea');
+  root.style.setProperty('--d', i < at ? 1 : -1); at = i; shine(); form.classList.toggle('first', !i);
+  steps.forEach((s, k) => s.hidden = k !== i);
+  $('nav').hidden = !i; $('count').textContent = `${fa(path().indexOf(i))} از ${fa(path().length - 1)}`;
+  $('arrow').style.transform = i && i < LAST ? 'rotate(-90deg)' : '';
+  orb.setAttribute('aria-label', !i ? 'شروع ثبت‌نام' : i < LAST ? 'بعدی' : 'ثبت‌نام');
+  tell(error ? why(i) : ''); glow(); if (i) stopCam();
+  if (!i) return;
+  const text = steps[i].querySelector('input:not([type=radio],[type=file]),textarea');
+  if (!text) steps[i].querySelector('h2').focus({preventScroll: true});
+  else if (typing || !coarse.matches || i === 1) text.focus({preventScroll: true});
+}
+function next() {
+  if (!valid(at)) {
+    tell(why(at)); const c = at ? steps[at].querySelector('.ctl') : $('fees'); c.classList.remove('nudge'); void c.offsetWidth; c.classList.add('nudge');
+    steps[at].querySelector('input:not([type=radio])')?.focus(); return;
+  }
+  if (at < LAST) return show(path()[path().indexOf(at) + 1]);
+  const bad = steps.findIndex((_, i) => !valid(i));
+  bad >= 0 ? show(bad, true) : send();
+}
+form.addEventListener('submit', e => { e.preventDefault(); if (!form.classList.contains('sending')) next(); });
+$('prev').addEventListener('click', () => show(path()[path().indexOf(at) - 1]));
+form.addEventListener('input', e => { if (e.target.name === 'type') { tell(''); openCard(); } if (valid(at)) tell(''); glow(); });
+
+/* the card box opens under the chosen kind of student; whatever is below glides down */
+function glide(change) {
+  const all = [...document.querySelectorAll('.fees>.opt,#start,#next')], was = all.map(e => e.getBoundingClientRect().top); change();
+  if (!calm.matches) all.forEach((e, i) => { const d = was[i] - e.getBoundingClientRect().top; if (d) e.animate([{translate: `0 ${d}px`}, {translate: '0 0'}], {duration: 420, easing: 'cubic-bezier(.2,.8,.3,1)'}); });
+}
+function openCard() {
+  if (!PHOTOS) return;
+  glide(() => { stopCam(); $('card').hidden = !student(); if (student()) $('fees').querySelector(':checked').parentNode.after($('card')); });
+}
+let tapped = 0;
+form.addEventListener('pointerdown', e => { if (e.target.closest('.opt')) tapped = performance.now(); });
+form.addEventListener('change', e => { const i = at; if (at && e.target.type === 'radio' && performance.now() - tapped < 1200) setTimeout(() => { if (at === i && !form.classList.contains('sending')) next(); }, 320); });
+
+/* the card: the phone's own camera or gallery; on a computer, the webcam inside the page */
+const photo = {data: '', sent: ''}; let stream = null;
+function setPhoto(data) {
+  glide(() => { photo.data = data; photo.sent = ''; stopCam(); if (data) $('pic').src = data;
+  $('pic').hidden = $('delBtn').hidden = $('frame').hidden = !data; $('camBtn').textContent = data ? 'عکس دوباره' : 'گرفتن عکس'; });
+  if (data) tell(''); glow();
+}
+function shrinkTo(src, w, h) {
+  const k = Math.min(1, 1600 / Math.max(w, h)), c = document.createElement('canvas'); c.width = Math.round(w * k); c.height = Math.round(h * k);
+  c.getContext('2d').drawImage(src, 0, 0, c.width, c.height);
+  return c.toDataURL('image/jpeg', .85);
+}
+async function takeFile(e) {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return; tell('');
+  const url = URL.createObjectURL(f), im = new Image(); im.src = url;
+  try { await im.decode(); setPhoto(shrinkTo(im, im.naturalWidth, im.naturalHeight)); } catch { tell('این فایل باز نشد. یک عکس JPG یا PNG انتخاب کنید.'); }
+  URL.revokeObjectURL(url);
+}
+function stopCam() {
+  if (!stream) return; stream.getTracks().forEach(k => k.stop()); stream = null;
+  $('cam').hidden = true; $('cam').srcObject = null; $('pic').hidden = $('delBtn').hidden = $('frame').hidden = !photo.data; $('camBtn').textContent = photo.data ? 'عکس دوباره' : 'گرفتن عکس';
+}
+if (PHOTOS) {
+  $('camFile').addEventListener('change', takeFile); $('galFile').addEventListener('change', takeFile);
+  $('galBtn').addEventListener('click', () => { stopCam(); $('galFile').click(); });
+  $('delBtn').addEventListener('click', () => { setPhoto(''); $('camBtn').focus(); });
+  $('camBtn').addEventListener('click', async () => {
+    const v = $('cam'); tell('');
+    if (stream) return v.videoWidth && setPhoto(shrinkTo(v, v.videoWidth, v.videoHeight));
+    if (coarse.matches || !navigator.mediaDevices?.getUserMedia) return $('camFile').click();
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({video: {facingMode: 'environment', width: {ideal: 1280}}});
+      if (at || !student()) return stopCam();
+      v.srcObject = stream; glide(() => { v.hidden = $('frame').hidden = false; $('pic').hidden = $('delBtn').hidden = true; }); $('camBtn').textContent = 'ثبت عکس'; await v.play();
+    } catch { stopCam(); tell('دوربین باز نشد. اجازه‌ی دوربین را بدهید یا از گالری انتخاب کنید.'); }
+  });
+}
+const limit = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(no, ms))]);
+const upload = async d => {
+  if (!photo.data || !student() || photo.sent === d.phone) return;
+  const r = await limit(fetch(PHOTOS, {method: 'POST', body: JSON.stringify({name: d.name, phone: d.phone, type: d.type, photo: photo.data.split(',')[1]})}), 90000);
+  if (!(await r.json()).ok) throw 0; photo.sent = d.phone;
+};
+
 /* answers go to the Google Form; its reply cannot be read from another site, only a failed connection can */
 const FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSe-vWh3uFB8Fk6BOb-abDPKPa-cxuLQ2CzE9AYP_gm8ia0KIw/formResponse';
-const ENTRY = {name: 1597839487, phone: 1942701439, major: 246711860, grade: 420346942, course: 1006284103, skill: 31443398, note: 1535177639};
-const save = data => fetch(FORM, {method: 'POST', mode: 'no-cors', credentials: 'omit', body: new URLSearchParams(Object.entries(ENTRY).map(([f, id]) => ['entry.' + id, data[f]]))});
+const ENTRY = {type: 1206393601, name: 1597839487, phone: 1942701439, major: 246711860, grade: 420346942, course: 1006284103, skill: 31443398, note: 1535177639};
+const save = data => limit(fetch(FORM, {method: 'POST', mode: 'no-cors', credentials: 'omit', body: new URLSearchParams(Object.entries(ENTRY).map(([f, id]) => ['entry.' + id, data[f]]))}), 25000);
 
-/* picture: a tiled noise that resolves into the scene as answers come in */
-const pic = $('pic'), ctx = pic.getContext('2d');
-const tiles = [[163,18,63],[255,182,39],[23,163,160],[255,240,236],[59,16,48],[232,93,74]];
-const still = matchMedia('(prefers-reduced-motion: reduce)');
-let shown = .2, target = .2, frame = 0;
-function scene(c, w, h) {
-  const X = v => v * w, Y = v => v * h, u = Math.min(w, h);
-  const poly = (color, pts) => { c.fillStyle = color; c.beginPath(); pts.forEach(([x, y], i) => i ? c.lineTo(X(x), Y(y)) : c.moveTo(X(x), Y(y))); c.fill(); };
-  const disc = (color, x, y, r) => { c.fillStyle = color; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); };
-  [['#a3123f', 0], ['#c42646', .2], ['#dc4249', .36], ['#ee6a4c', .5]].forEach(([k, y]) => { c.fillStyle = k; c.fillRect(0, Y(y), w, h); });
-  disc('#ffb627', X(.3), Y(.33), u * .17);
-  poly('#5a1a45', [[-.1,.72],[.16,.47],[.3,.58],[.42,.72]]);
-  poly('#3b1030', [[.12,.76],[.6,.16],[1.12,.76]]);
-  poly('#fff0ec', [[.6,.16],[.44,.36],[.5,.345],[.53,.42],[.585,.35],[.625,.44],[.67,.355],[.72,.39],[.775,.362]]);
-  const hill = (color, y, a, k, s) => { c.fillStyle = color; c.beginPath(); c.moveTo(0, h); for (let i = 0; i <= 40; i++) c.lineTo(X(i / 40), Y(y + a * Math.sin(i / 40 * k + s))); c.lineTo(w, h); c.fill(); };
-  hill('#17a3a0', .69, .025, 5, 0); hill('#0c7a80', .78, .03, 4, 2);
-  const cypress = (x, y, s) => { c.fillStyle = '#07343f'; c.beginPath(); c.moveTo(X(x), Y(y - s)); c.bezierCurveTo(X(x) + u * s * .3, Y(y - s * .4), X(x) + u * s * .2, Y(y), X(x), Y(y)); c.bezierCurveTo(X(x) - u * s * .2, Y(y), X(x) - u * s * .3, Y(y - s * .4), X(x), Y(y - s)); c.fill(); };
-  cypress(.13, .84, .34); cypress(.24, .87, .26); cypress(.88, .85, .3);
-  hill('#0a5660', .87, .02, 6, 1);
-  for (let i = 0; i < 34; i++) disc(i % 3 ? '#ffb627' : '#ff8fa6', X((i * .137 + .03) % 1), Y(.905 + (i * .053) % .085), u * (.006 + i % 4 * .002));
+async function send() {
+  stopCam(); const data = Object.fromEntries(Object.keys(ENTRY).map(f => [f, value(f)])); data.phone = mobile(data.phone);
+  document.activeElement?.blur(); $('say').textContent = 'در حال ثبت'; form.classList.add('sending');
+  const b = orb.getBoundingClientRect(); orb.style.transform = `translateX(${innerWidth / 2 - b.left - b.width / 2}px)`;
+  const [ok] = await Promise.all([upload(data).then(() => save(data)).then(() => true, () => false), wait(1500)]);
+  if (ok) { form.classList.add('sent'); await wait(900); finish(data); }
+  form.classList.remove('sending', 'sent'); orb.style.transform = ''; 
+  if (!ok) { $('say').textContent = ''; show(LAST); tell('ثبت نشد؛ ارتباط برقرار نیست. نوشته‌های شما پاک نشده است، دوباره تلاش کنید.'); }
 }
-const rnd = i => { const v = Math.sin(i * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); };
-function paint() {
-  const d = Math.min(devicePixelRatio || 1, 2), w = Math.round(pic.clientWidth * d), h = Math.round(pic.clientHeight * d);
-  if (!w || !h) return;
-  if (pic.width !== w || pic.height !== h) { pic.width = w; pic.height = h; }
-  if (shown > .995) return scene(ctx, w, h);
-  const cell = Math.max(3, Math.round((26 - 22 * shown) / 2) * 2) * d, cw = Math.ceil(w / cell), ch = Math.ceil(h / cell);
-  const small = document.createElement('canvas'); small.width = cw; small.height = ch;
-  const s = small.getContext('2d', {willReadFrequently: true}); scene(s, cw, ch);
-  const img = s.getImageData(0, 0, cw, ch), keep = shown ** .8;
-  for (let i = 0; i < cw * ch; i++) {
-    const t = tiles[Math.floor(rnd(i) * tiles.length)], mix = Math.min(1, Math.max(0, (keep - rnd(i + 9999) * .85) * 4 + .15));
-    for (let k = 0; k < 3; k++) img.data[i * 4 + k] = t[k] + (img.data[i * 4 + k] - t[k]) * mix;
-  }
-  s.putImageData(img, 0, 0);
-  ctx.imageSmoothingEnabled = false; ctx.drawImage(small, 0, 0, cw * cell, ch * cell);
-}
-function go() {
-  cancelAnimationFrame(frame);
-  if (still.matches) { shown = target; return paint(); }
-  const from = shown, t0 = performance.now();
-  const step = t => { const k = Math.min(1, Math.max(0, (t - t0) / 700)); shown = from + (target - from) * (1 - (1 - k) ** 3); paint(); if (k < 1) frame = requestAnimationFrame(step); };
-  frame = requestAnimationFrame(step);
-}
-const isOk = f => f === 'phone' ? !!mobile(value(f)) : f === 'name' ? value(f).length > 2 : !!value(f);
-function progress(full) {
-  const next = full ? 1 : .2 + .8 * fields.filter(isOk).length / fields.length;
-  if (next !== target) { target = next; go(); }
-}
-const picSize = new ResizeObserver(paint); picSize.observe(pic);
-
-/* form */
-const ask = {name: 'نام و نام خانوادگی را بنویسید.', phone: 'شماره‌ی موبایل باید ۱۱ رقم باشد و با ۰۹ شروع شود.', major: 'رشته‌ی تحصیلی را بنویسید.', grade: 'مقطع را انتخاب کنید.', course: 'یکی از دوره‌ها را انتخاب کنید.', skill: 'یکی از گزینه‌ها را انتخاب کنید.'};
-function mark(f, bad) { $('e-' + f).textContent = bad ? ask[f] : ''; $(f).tagName === 'FIELDSET' || $(f).setAttribute('aria-invalid', bad); }
-const touched = e => { const f = e.target.name; if (fields.includes(f) && $('e-' + f).textContent && isOk(f)) mark(f, false); progress(); };
-form.addEventListener('input', touched); form.addEventListener('change', touched);
-
-form.addEventListener('submit', async e => {
-  e.preventDefault();
-  $('e-send').textContent = '';
-  const bad = fields.filter(f => { const b = !isOk(f); mark(f, b); return b; });
-  if (bad.length) { const el = $(bad[0]); (el.tagName === 'FIELDSET' ? el.querySelector('input') : el).focus(); return; }
-  const data = Object.fromEntries([...fields, 'note'].map(f => [f, value(f)]));
-  data.phone = mobile(data.phone);
-  $('send').disabled = true; $('send').textContent = 'در حال ثبت';
-  try {
-    await timeout(save(data), 25000);
-    finish(data);
-  } catch {
-    $('e-send').textContent = 'ثبت نشد؛ ارتباط برقرار نیست. نوشته‌های شما پاک نشده است، دوباره تلاش کنید.';
-  } finally { $('send').disabled = false; $('send').textContent = 'ثبت‌نام'; }
-});
 function finish(d) {
-  $('sum').replaceChildren(...[['نام', d.name], ['موبایل', d.phone], ['رشته و مقطع', d.major + '، ' + d.grade], ['دوره', d.course]].flatMap(([k, v]) => {
-    const a = document.createElement('dt'), b = document.createElement('dd'); a.textContent = k; b.textContent = v; if (k === 'موبایل') { b.className = 'num'; b.style.textAlign = 'right'; } return [a, b];
-  }));
-  form.reset(); form.hidden = true; $('done').hidden = false; $('done').focus(); progress(true);
+  $('sum').replaceChildren(...[d.name, d.phone, d.type + '، ' + $('fees').querySelector(':checked~b').textContent, d.course].map(t => { const b = document.createElement('bdi'); b.textContent = t; return b; }));
+  form.hidden = $('nav').hidden = true; $('done').hidden = false; $('say').textContent = 'ثبت‌نام انجام شد'; shine(1); $('doneTitle').focus({preventScroll: true}); scrollTo(0, 0);
 }
-$('again').addEventListener('click', () => { $('done').hidden = true; form.hidden = false; progress(); $('name').focus(); });
+$('again').addEventListener('click', () => { form.reset(); if (PHOTOS) setPhoto(''); openCard(); $('done').hidden = true; form.hidden = false; show(0); });
 
+/* an open keyboard on iPhone does not shrink the page by itself */
+const fit = () => { const v = window.visualViewport; if (!v) return; const typing = innerHeight - v.height > 120; root.style.setProperty('--vh', typing ? v.height + 'px' : '100dvh'); if (typing) scrollTo(0, 0); };
+window.visualViewport?.addEventListener('resize', fit);
+show(0);
 }
 </script>
 </body>
