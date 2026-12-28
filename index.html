@@ -7,163 +7,293 @@
 <meta name="description" content="انجمن علمی عکاسی دانشکده هنرهای زیبا، دانشگاه تهران. فرم ثبت‌نام دوره.">
 <meta property="og:title" content="ثبت‌نام دوره‌ی تولید محتوا با هوش مصنوعی">
 <meta property="og:description" content="انجمن علمی عکاسی دانشکده هنرهای زیبا، دانشگاه تهران">
-<meta name="theme-color" content="#434e54">
-<link rel="stylesheet" href="fonts.css">
+<meta name="theme-color" content="#07090e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop stop-color='%235b48e0'/%3E%3Cstop offset='1' stop-color='%2349c4e2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='url(%23g)' stroke-width='8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts.css?v=2">
 <style>
-:root{color-scheme:dark;--ink:#20292d;--h:64px;--a:0deg}
+/* one quiet look for every screen: flat surfaces, thin lines, one blue, no frames, no glow */
+:root{color-scheme:dark;--bg:#07090e;--ink:#f3f6fc;--soft:#98a3b8;--flat:#141924;--line:rgb(255 255 255/.09);--act:#2a66f5;--link:#7fabff;--bad:#ff9d94;--ease:cubic-bezier(.2,.8,.3,1)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html{background:#46525a}
-body{margin:0;color:#fff;font:18px/1.7 'Yekan Bakh Web',Tahoma,sans-serif;overflow-x:hidden}
-body *{word-spacing:.15em}
-h1,h2,p{margin:0}
-h1,h2{font-weight:500;line-height:1.35;text-wrap:balance}
-h1{font-size:clamp(30px,10.8vw,55px);line-height:1.25}
-h2{font-size:clamp(25px,7vw,36px)}
+html{background:var(--bg);overflow-anchor:none}
+html:has(dialog[open]){overflow:hidden}
+body{margin:0;color:var(--ink);font:400 16px/1.8 'IRANSans Web',Tahoma,sans-serif;overflow-x:hidden}
+h1,h2,h3,p,dl,dd,ol,ul,figure{margin:0;padding:0}
+ol,ul{list-style:none}
+svg{display:block}
+button,input,textarea{font:inherit;color:inherit}
+button{border:0;cursor:pointer}
 :is(h1,h2):focus{outline:0}
+:is(button,a):focus-visible,label:has(:focus-visible){outline:2px solid #9cc0ff;outline-offset:3px}
+.room{position:fixed;inset:0;z-index:-1;background:radial-gradient(130% 46% at 50% -6%,rgb(36 66 142/.36),transparent 72%),var(--bg)}
+.room canvas{position:absolute;inset:0;width:100%;height:100%}
 
-/* the room: slate to sage, one soft light that moves on with every answer */
-.room{position:fixed;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(205deg,#343d43,#47545a 48%,#56656a)}
-.light{position:absolute;left:-70vmax;top:-70vmax;width:140vmax;height:140vmax;border-radius:50%;background:radial-gradient(closest-side,rgb(150 170 166/.62),rgb(136 156 153/.34) 45%,transparent);transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
-.room::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(transparent 62%,rgb(32 41 46/.62))}
-.room::after{content:"";position:absolute;inset:0;opacity:.13;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* page */
+.app{min-height:var(--vh,100dvh);max-width:1360px;margin:auto;padding:16px clamp(24px,5vw,72px) 28px;display:grid;grid-template:auto 1fr/minmax(0,480px) minmax(0,1fr);gap:20px clamp(48px,7vw,130px);align-items:center}
+.about{grid-column:1/-1;display:flex;justify-content:center;gap:10px}
+.about button{min-height:44px;padding:0 18px;border-radius:12px;background:none;font-weight:500;font-size:15px;color:#b3bed2;transition:color .2s}
+.about button:hover{color:#fff}.about button:active{opacity:.6}
+.about .short{display:none}
+#main,.step,#form{display:grid;gap:26px}
+.brand{font-size:14.5px;line-height:1.7;color:var(--soft)}.brand b{display:block;font-weight:500;color:#d3dbea}
+h1{font-weight:700;font-size:clamp(38px,4.3vw,62px);line-height:1.38;word-spacing:-.06em}h1 span{white-space:nowrap}
+h2{font-weight:700;font-size:clamp(27px,2.5vw,36px);line-height:1.45;text-wrap:balance}
+.sub{margin-top:8px;font-size:17px;color:var(--soft)}
 
-/* glass */
-.glass{position:relative;border:0;color:#fff;font:inherit;background:linear-gradient(rgb(28 38 43/.6),rgb(34 45 50/.67) 74%,rgb(160 180 177/.24));
-  box-shadow:0 0 0 1px rgb(28 38 43/.5),inset 0 -8px 14px rgb(225 238 236/.1),0 16px 28px -8px rgb(20 28 32/.42);transition:transform .25s cubic-bezier(.2,.8,.3,1),box-shadow .25s,background .25s,color .2s}
-.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;background:linear-gradient(var(--a),#eef6f6,rgb(255 255 255/.16) 32%,rgb(255 255 255/.16) 68%,#fff);
-  -webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
-button.glass,label.glass{cursor:pointer}
-:is(button,label).glass:active{transform:scale(.96)}
-@media(hover:hover){:is(button,label).glass:hover{box-shadow:0 0 0 1px rgb(28 38 43/.5),inset 0 -16px 30px rgb(235 246 244/.3),0 18px 32px -8px rgb(20 28 32/.5)}}
-:is(button,a):focus-visible,label:has(:focus-visible){outline:2px solid #fff;outline-offset:4px}
-
-/* one line of the page never moves: the question sits above it, the answer and the arrow below */
-.app{min-height:var(--vh,100dvh);display:grid;grid-template-rows:1fr auto;padding:24px}
-.app>*{width:100%}
-form,#done{display:grid;align-content:start;justify-content:center;grid-template-columns:minmax(0,330px) var(--h);grid-template-rows:minmax(min-content,calc(var(--vh,100dvh)*var(--line,.47) - 24px)) auto auto;column-gap:12px}
-.first{--line:.35}
-.step{display:contents}
-.head{grid-area:1/1/2/3;align-self:end;text-align:center;padding-bottom:26px}
-.head p{margin-top:8px;color:#f1f5f4}
-.ctl{grid-area:3/1;display:grid;gap:10px;align-content:start}
-.pill{display:grid;place-items:center;width:100%;min-height:var(--h);border-radius:calc(var(--h)/2);padding:8px 24px;font-size:20px;font-weight:500}
-.opt{min-height:54px;border-radius:27px;padding:8px 12px;font-size:18px;text-align:center;text-wrap:balance;line-height:1.5}
-/* first page: who is signing up, with the price; a student's card is asked for right under the choice */
-.fees{grid-area:2/1/3/3;display:grid;gap:10px;margin-bottom:22px}
-.fees>.opt{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;padding-inline:14px;font-size:17px;text-align:start}
-.fees>.opt b{margin-inline-start:auto;font-weight:500;font-size:16px}
-.fees>.opt i{width:20px;height:20px;border-radius:50%;border:1.5px solid;display:grid;place-items:center}
-.fees>.opt i::after{content:"";width:9px;height:5px;margin-top:-3px;border:solid;border-width:0 0 2px 2px;transform:rotate(-45deg) scale(0);transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
-.fees>.opt:has(:checked) i::after{transform:rotate(-45deg) scale(1)}
-.card{display:grid;gap:12px;padding:12px 14px 16px;border-radius:27px;background:rgb(24 32 36/.34);animation:in .45s cubic-bezier(.2,.8,.3,1) both}
-.card p{text-align:center;font-size:17px}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.pair .opt{min-height:50px;font-size:17px;padding-inline:8px}
-.opt input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
-.opt:has(:checked){background:#f1f6f5;color:var(--ink)}
-.field{padding:0;cursor:text}
-.field :is(input,textarea){display:block;width:100%;height:var(--h);padding:0 24px;border:0;border-radius:inherit;background:none;color:#fff;font:inherit;font-size:20px;text-align:center;caret-color:#fff;outline:0}
-.field textarea{height:124px;padding:18px 22px;line-height:1.6;resize:none;border-radius:32px}
-.field:has(textarea){border-radius:32px}
-.field:focus-within{box-shadow:0 0 0 1px rgb(28 38 43/.5),0 0 0 4px rgb(255 255 255/.32),inset 0 -12px 22px rgb(225 238 236/.16),0 16px 28px -8px rgb(20 28 32/.42)}
-#phone{direction:ltr;letter-spacing:.05em}
-::placeholder{color:#d3dcdb;opacity:1}
-.orb{grid-area:3/2;width:var(--h);height:var(--h);border-radius:50%;padding:0;z-index:1}
-.orb svg{position:absolute;inset:0;margin:auto;width:44%;height:44%;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .6s cubic-bezier(.3,1.4,.5,1),opacity .2s}
-.orb .tick{opacity:0;stroke-dasharray:1;stroke-dashoffset:1}
-.orb i{position:absolute;top:calc(50% - 3.500px);left:calc(50% - 3.500px + var(--x));width:7px;height:7px;border-radius:50%;background:currentColor;opacity:0;transition:opacity .2s}
-.orb.ready{background:#f1f6f5;color:var(--ink)}
-.err{grid-area:4/1/5/3;justify-self:center;margin-top:16px;padding:6px 18px;border-radius:20px;background:rgb(24 32 36/.78);font-size:16px;text-align:center}
-.err:empty{display:none}
-
-/* sending: everything leaves, the round button comes to the middle */
-.sending :is(.head,.ctl,.err,.fees){opacity:0;transform:scale(.97);visibility:hidden;transition:opacity .3s,transform .3s,visibility 0s .3s}
-.sending~footer{opacity:0;visibility:hidden}
-.sending .orb{pointer-events:none;transition:transform .7s cubic-bezier(.3,.9,.3,1)}
-.sending .arrow{opacity:0}
-.sending .orb i{opacity:1;animation:dot 1s ease-in-out infinite;animation-delay:var(--w)}
-@keyframes dot{0%,60%,100%{transform:none}30%{transform:translateY(-9px)}}
-.sent .orb i{opacity:0;animation:none}
-.sent .tick,#done .tick{opacity:1;stroke-dashoffset:0;transition:stroke-dashoffset .45s .1s ease-out}
-
-.head,.ctl.list>*,.fees>.opt{animation:in .5s cubic-bezier(.2,.8,.3,1) both}
-.ctl.list>*,.fees>.opt{animation-delay:calc(var(--i,1)*45ms)}
-@keyframes in{from{opacity:0;transform:translateX(calc(var(--d,-1)*22px));filter:blur(6px)}}
+/* questions */
+.group{display:grid;gap:9px}
+.group>label:not(.opt),.lab{font-size:14.5px;font-weight:500;color:var(--soft)}
+.two{grid-template-columns:1fr 1fr}.three{grid-template-columns:repeat(3,1fr);gap:8px}.wide{grid-column:1/-1}
+.box{display:block;width:100%;height:56px;padding:0 18px;border:0;border-radius:14px;outline:0;background:var(--flat);font-size:17px;caret-color:var(--link);transition:box-shadow .2s}
+textarea.box{height:104px;padding:14px 18px;line-height:1.8;resize:none}
+.box:focus{box-shadow:inset 0 0 0 2px var(--act)}
+#phone{direction:ltr;text-align:right}
+::placeholder{color:#8490a8;opacity:1}
+.opt{position:relative;display:flex;align-items:center;gap:14px;min-height:56px;padding:10px 18px;border-radius:14px;cursor:pointer;font-weight:500;line-height:1.6;background:var(--flat);box-shadow:inset 0 0 0 0 var(--act);transition:box-shadow .2s,background .2s}
+.opt input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.opt i{order:2;flex:none;width:19px;height:19px;margin-inline-start:auto}
+.opt:has(:checked){box-shadow:inset 0 0 0 2px var(--act)}
+.opt:has(:checked) i{background:#6a9dff;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 12.500 5.500 5.500L20 7'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 12.500 5.500 5.500L20 7'/%3E%3C/svg%3E") center/contain no-repeat}
+@media(hover:hover){.opt:hover{background:#1a202d}}
+.three .opt{justify-content:center;min-height:74px;padding:10px 14px;text-align:center;font-size:15px}.three .opt i{display:none}
+.err{font-size:14.5px;line-height:1.7;color:var(--bad)}.err:empty{display:none}
+[aria-invalid=true].box{box-shadow:inset 0 0 0 2px var(--bad)}
 .nudge{animation:nudge .36s}
-@keyframes nudge{25%{transform:translateX(-7px)}60%{transform:translateX(5px)}}
+@keyframes nudge{25%{transform:translateX(-6px)}60%{transform:translateX(4px)}}
 
-.frame{position:relative;width:min(100%,214px);aspect-ratio:1.586;border-radius:22px;justify-self:center}
+/* buttons */
+.acts{display:flex;gap:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:8px 26px;border-radius:16px;font-weight:500;font-size:16.5px;transition:background .2s,opacity .2s}
+.btn:active{opacity:.75}
+.btn svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.go{position:relative;flex:1;font-weight:700;color:#fff;background:var(--act)}
+.ghost{background:none;color:#b3bed2;padding-inline:20px}
+@media(hover:hover){.go:hover{background:#3b75ff}.ghost:hover{color:#fff}}
+.go .dots{position:absolute;display:flex;gap:7px;opacity:0}.go .dots i{width:8px;height:8px;border-radius:50%;background:#fff}
+.sending .go{pointer-events:none}.sending .go>:not(.dots){opacity:0}.sending .go .dots{opacity:1}
+.sending .dots i{animation:dot 1s ease-in-out infinite;animation-delay:var(--w)}
+.sending :is(.step,.ghost){opacity:.4;pointer-events:none;transition:opacity .3s}
+@keyframes dot{0%,60%,100%{transform:none}30%{transform:translateY(-7px)}}
+/* on the last page they stay in reach while the topics are read */
+.atlast .acts{position:sticky;bottom:0;z-index:2;margin:0 -20px;padding:26px 20px max(14px,env(safe-area-inset-bottom));background:linear-gradient(rgb(7 9 14/0),var(--bg) 34%)}
+
+/* the last page: the fee, the student card and the topics open under the chosen course */
+.more{display:grid;gap:22px;padding:14px 0 18px}
+.fee{display:grid;justify-items:start;padding:0 4px;font-size:14.5px;color:var(--soft)}
+.fee b{font-weight:700;font-size:33px;line-height:1.5;color:var(--ink)}.fee b:empty{display:none}
+.card{gap:12px;padding:18px;border-radius:14px;background:var(--flat)}.card .lab{text-align:center}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pair .btn{min-height:50px;padding-inline:8px;border-radius:12px;font-size:15px;background:#222a39;color:#e6ecf8}.pair .btn:hover{background:#2b3549}
+.frame{position:relative;width:min(100%,230px);aspect-ratio:1.586;border-radius:12px;justify-self:center}
 .frame :is(img,video){width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit}
-#delBtn{position:absolute;top:-10px;left:-10px;width:44px;height:44px;border-radius:50%;padding:0;font-size:22px;line-height:1;background:#36424a}
-#done .orb{grid-area:auto;display:block;margin:0 auto 14px}
-#done .body{grid-area:3/1/4/3;text-align:center}
-#done .pill{width:auto;margin:22px auto 0;min-height:54px;font-size:18px}
-.sum{line-height:1.8;overflow-wrap:anywhere}
-.sum bdi{display:block}
-.note{margin-top:12px;font-size:16px;color:#f1f5f4;text-wrap:balance}
+#delBtn{position:absolute;top:-12px;left:-12px;width:44px;height:44px;padding:0;border-radius:50%;font-size:22px;line-height:1;background:#39445a}
+.syl{padding:0 4px}
+.syl h3{font-size:18px;font-weight:700;line-height:1.65}
+.facts{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:8px;font-size:14.5px;color:var(--soft)}
+.facts li{display:flex;align-items:center;gap:10px}
+.facts svg{flex:none;width:19px;height:19px;fill:none;stroke:#7f8ca6;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.syl ol{counter-reset:t;margin-top:18px}
+.syl ol>li{counter-increment:t;position:relative;padding:15px 0;padding-inline-start:34px;border-top:1px solid var(--line)}
+.syl ol>li::before{content:counter(t,persian);position:absolute;inset-inline-start:0;top:15px;font-weight:500;line-height:1.75;color:#7f8ca6}
+.syl ol b{font-weight:700;font-size:15.5px;line-height:1.8}
+.syl ol ul{display:grid;gap:2px;margin-top:3px;font-size:14.5px;line-height:1.8;color:var(--soft)}
+.help{display:flex;flex-wrap:wrap;align-items:center;gap:0 20px;font-size:14.5px;color:var(--soft)}
+.help a{display:inline-flex;align-items:center;min-height:44px;font-weight:500;color:var(--link);text-decoration:none}.help a:hover{color:#b6d0ff}
 
-footer{display:flex;justify-content:space-between;align-items:end;gap:16px;min-height:52px;font-size:15px;line-height:1.6;color:#f1f5f4;transition:opacity .3s}
-.nav{display:flex;align-items:center;gap:14px;white-space:nowrap}
-#prev{min-height:44px;padding:0 6px;border:0;background:none;color:#fff;font:inherit;font-weight:500;cursor:pointer;text-decoration:underline;text-decoration-color:rgb(255 255 255/.45);text-underline-offset:7px}
-@media(min-width:700px) and (min-height:640px){:root{--h:76px}.app{padding:32px 40px}.head{padding-bottom:34px}.pill,.field input{font-size:22px}form,#done{column-gap:16px}}
-@media(max-height:520px){.app{padding-block:12px}.head{padding-bottom:14px}h1{font-size:34px}h2{font-size:24px}footer .org{display:none}footer{min-height:44px;justify-content:end}form,#done{--line:.34}.first{--line:.2}}
-@media(max-height:520px) and (min-width:600px){form,#done{grid-template-columns:minmax(0,520px) var(--h)}.ctl.list{grid-template-columns:1fr 1fr}}
-@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+.last{display:grid;gap:20px}
+.last .note{max-width:40ch;font-size:14.5px;color:var(--soft)}.last .main-note{font-size:17px;line-height:1.95;color:var(--ink)}
+.demo{font-size:14.5px;color:var(--link)}
+.last .btn{justify-self:start;background:var(--flat);color:#e6ecf8}
+
+/* beside the form: the 3D logos, the steps, and what has been filled in so far */
+.scene{position:sticky;top:44px;align-self:start;justify-self:center;width:100%;max-width:620px;height:calc(100vh - 108px);display:grid;align-content:center;gap:44px}
+.spot{position:relative;height:clamp(150px,32vh,290px);pointer-events:none}
+.spot canvas{position:absolute;inset:-80px -40px;width:calc(100% + 80px);height:calc(100% + 160px)}
+.spot.flat{display:grid;grid-template-columns:repeat(3,1fr);place-items:center}.spot.flat svg{width:min(60%,150px);fill:#3f74e0}
+.nav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.nav button{position:relative;display:flex;align-items:center;gap:8px;width:100%;min-height:48px;padding:8px 0 0;background:none;font-size:14.5px;color:#8490a8;transition:color .3s}
+.nav button::before{content:"";position:absolute;inset:0 0 auto;height:3px;border-radius:2px;background:rgb(255 255 255/.11);transition:background .4s}
+.nav button:disabled{cursor:default}
+.nav svg{flex:none;width:16px;height:16px;fill:none;stroke:#6a9dff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .5s}
+.nav .done{color:#c9d3e6}.nav .done svg{stroke-dashoffset:0}
+.nav [aria-current]{color:#fff;font-weight:500}.nav :is(.done,[aria-current])::before{background:var(--act)}
+.nav .done:hover{color:#fff}
+.ended .nav,.start .rows{display:none}
+.rows div{display:flex;justify-content:space-between;gap:24px;min-height:47px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}.rows div:first-child{border:0}
+.rows dt{flex:none;color:var(--soft)}
+.rows dd{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar{display:none}
+
+/* the window that opens over the form: topics, teacher, tools */
+.sheet{position:fixed;inset:0;margin:auto;width:min(1000px,100vw - 64px);height:fit-content;max-width:none;max-height:min(92vh,900px);padding:0;border:0;border-radius:24px;color:inherit;overflow:hidden;flex-direction:column;background:#10141d}
+.sheet[open]{display:flex}
+.sheet[data-kind=teacher]{width:min(680px,100vw - 64px)}.sheet[data-kind=tools]{width:min(820px,100vw - 64px)}
+.sheet::backdrop{background:rgb(0 0 0/.62);animation:dim .3s}
+.sheet.away::backdrop{opacity:0;transition:opacity .2s}
+@keyframes dim{from{opacity:0}}
+.sheet header{flex:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 32px 4px}
+.sheet h2{font-size:22px}
+#aboutClose{flex:none;width:44px;height:44px;margin-inline-end:-10px;padding:0;border-radius:50%;display:grid;place-items:center;background:rgb(255 255 255/.09);transition:background .2s}
+#aboutClose:hover{background:rgb(255 255 255/.17)}
+#aboutClose svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.inside{overflow:auto;overscroll-behavior:contain;padding:8px 32px 26px;outline:0;scrollbar-width:thin;scrollbar-color:#39445a transparent}
+.tabs{display:none}
+.both{display:grid;grid-template-columns:1fr 1fr;gap:0 64px}
+.sheet .syl{padding:0}.sheet .syl :is(h3,.facts),.sheet .syl ol>li,.kit section,.who>*{animation:rise .5s var(--ease) backwards;animation-delay:calc(var(--n,0)*55ms + .14s)}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+.kit{columns:2;column-gap:64px}
+.kit section{break-inside:avoid;padding-bottom:22px}
+.kit h3{font-size:14.5px;font-weight:500;color:var(--soft)}
+.tool{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:14px;align-items:center;min-height:52px;border-bottom:1px solid var(--line)}.tool:last-child{border:0}
+.tool :is(svg,em){width:25px;height:25px;fill:#e6ecf8}
+.tool em{display:grid;place-items:center;border-radius:7px;background:#e6ecf8;color:#10141d;font:700 14px/1 'IRANSans Web',Tahoma,sans-serif}
+.tool b{justify-self:start;font-weight:500;white-space:nowrap}
+.tool small{font-size:13.5px;color:var(--soft)}
+.who{display:grid;grid-template-columns:220px minmax(0,1fr);gap:26px 32px;align-items:center;padding-top:8px}.who>:nth-child(n+3){grid-column:1/-1}
+.who figure{aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:#222a3b}
+.who figure img{width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block}
+.who h3{font-size:28px;font-weight:700;line-height:1.6}.who .role{font-weight:500;color:#c9d3e6}.who h4{margin:0;font-size:14.5px;font-weight:500;color:var(--soft)}
+.who p+p{margin-top:10px;color:var(--soft)}
+/* every logo covers about the same area, so none of them looks louder than the others */
+.brands{--u:58px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:26px 32px;padding:24px 0 6px}.brands img{display:block;width:calc(var(--u)*var(--w));aspect-ratio:var(--r);opacity:.88}
+.who section{padding-top:18px;border-top:1px solid var(--line)}
+.who .site{display:flex;align-items:center;justify-content:space-between;gap:4px 16px;min-height:56px;padding:8px 18px;border-radius:14px;background:#1b2130;color:inherit;font-weight:500;text-decoration:none;transition:background .2s}.who .site:hover{background:#242c3e}.who .site bdi{font-weight:400;font-size:15px;color:var(--link)}
+
+/* entrance */
+.step>*,.last>*{animation:in .55s var(--ease) backwards;animation-delay:calc(var(--i,0)*45ms)}
+@keyframes in{from{opacity:0;transform:translateX(calc(var(--d,-1)*18px))}}
+
+/* two columns of topics fit without scrolling on a usual laptop */
+@media(min-width:900px){.sheet .syl ol{margin-top:12px}.sheet .syl ol>li{padding-block:9px}.sheet .syl ol>li::before{top:9px}.sheet .syl ol ul{gap:0;margin-top:0;line-height:1.75}}
+@media(min-width:900px) and (max-height:760px){#main,.step,#form{gap:20px}h1{font-size:clamp(32px,3.2vw,44px)}h1 br{display:none}.scene{gap:30px}.rows div{min-height:40px;padding:6px 0}textarea.box{height:84px}}
+/* a tablet held sideways: a little less for the form, so the step names stay on one line */
+@media(min-width:900px) and (max-width:1150px){.app{grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:20px 44px}.nav{gap:6px}.nav button{gap:5px;font-size:13px;white-space:nowrap}.nav svg{width:13px;height:13px}}
+@media(min-width:1700px) and (min-height:900px){.app{max-width:1560px;grid-template-columns:minmax(0,540px) minmax(0,1fr)}.scene{max-width:720px}body{font-size:17px}}
+
+/* phones and tablets held upright: one column */
+@media(max-width:899px){
+  .app{max-width:none;display:flex;flex-direction:column;align-items:center;gap:0;padding:12px 20px max(20px,env(safe-area-inset-bottom))}
+  .about,#main,.spot{width:100%;max-width:560px}
+  .about{order:-2;gap:6px;margin-bottom:26px}.about button{padding:0 16px;font-size:14.5px}.about .long{display:none}.about .short{display:inline}
+  .scene{display:contents}.nav,.rows,.brand{display:none}
+  .spot{order:-1;height:92px;margin-bottom:18px}.spot canvas{inset:-70px -20px;width:calc(100% + 40px);height:calc(100% + 140px)}
+  body:not(.start):not(.ended) .spot{display:none}
+  .start .spot,.ended .spot{margin-top:auto}:is(.start,.ended) #main{margin-bottom:auto}
+  h1{font-size:clamp(31px,9.4vw,52px)}h2{font-size:clamp(25px,6.8vw,34px)}.sub{font-size:15.5px}
+  .start .step:first-child>div:first-child{text-align:center}
+  .bar{display:grid;gap:10px}.bar .seg{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+  .bar .seg i{height:3px;border-radius:2px;background:rgb(255 255 255/.11);position:relative;overflow:hidden}
+  .bar .seg i::after{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--act);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}.bar .seg .on::after{transform:none}
+  .bar p{font-size:13.5px;color:var(--soft)}
+  .facts{display:grid}
+  .help{justify-content:center}.help span{flex-basis:100%;text-align:center}
+  .last{text-align:center;justify-items:center}.last .btn{justify-self:center}.last .main-note{font-size:16.5px;max-width:34ch}
+  /* the window comes up from the bottom edge */
+  .sheet,.sheet[data-kind]{inset:auto 0 0;margin:0 auto;width:100%;max-width:640px;max-height:min(90vh,90dvh);border-radius:22px 22px 0 0}
+  .sheet header{padding:14px 20px 6px}.sheet h2{font-size:20px}.inside{padding:8px 20px max(28px,env(safe-area-inset-bottom))}
+  .tabs{display:grid;grid-template-columns:1fr 1fr;position:sticky;top:0;z-index:1;margin-bottom:16px;padding:3px;border-radius:12px;background:#1f2532;box-shadow:0 0 0 8px #10141d}
+  .tabs button{min-height:44px;border-radius:10px;background:none;color:#b9c4d8;font-weight:500;font-size:15px;transition:background .25s,color .25s}.tabs [aria-selected=true]{color:#fff;background:#39435a}
+  .both{display:block}.both[data-tab="0"] .syl:last-child,.both[data-tab="1"] .syl:first-child{display:none}
+  .kit{columns:1}
+}
+@media(max-width:899px) and (max-height:700px){.spot{height:74px;margin-bottom:10px}.about{margin-bottom:12px}#main,.step,#form{gap:18px}}
+@media(min-width:600px) and (max-width:899px){.spot{height:150px;margin-bottom:26px}.about{margin-bottom:40px}}
+@media(max-width:899px) and (max-height:520px){.spot{display:none}.about{margin-bottom:6px}#main,.step,#form{gap:14px}.box:not(textarea),.opt,.btn{min-height:50px;height:auto}h1{font-size:32px}h2{font-size:23px}:is(h1,.sub) br{display:none}}
+@media(max-width:599px){.who{grid-template-columns:minmax(0,1fr);gap:20px}.who figure{aspect-ratio:4/3}.brands{--u:50px;gap:24px 26px}}
+@media(max-width:359px){.brands{--u:44px;gap:20px 22px}.who .site{display:grid;justify-content:start}.opt{padding-inline:14px;font-size:15px}.three .opt{padding-inline:6px;font-size:14px}.about button{padding:0 12px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
-<div class="room" aria-hidden="true"><div class="light" id="light"></div></div>
+<body class="start">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="l-openai" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M9.205 8.658v-2.26c0-.19.072-.333.238-.428l4.543-2.616c.619-.357 1.356-.523 2.117-.523 2.854 0 4.662 2.212 4.662 4.566 0 .167 0 .357-.024.547l-4.71-2.759a.797.797 0 00-.856 0l-5.97 3.473zm10.609 8.8V12.06c0-.333-.143-.57-.429-.737l-5.97-3.473 1.95-1.118a.433.433 0 01.476 0l4.543 2.617c1.309.76 2.189 2.378 2.189 3.948 0 1.808-1.07 3.473-2.76 4.163zM7.802 12.703l-1.95-1.142c-.167-.095-.239-.238-.239-.428V5.899c0-2.545 1.95-4.472 4.591-4.472 1 0 1.927.333 2.712.928L8.23 5.067c-.285.166-.428.404-.428.737v6.898zM12 15.128l-2.795-1.57v-3.33L12 8.658l2.795 1.57v3.33L12 15.128zm1.796 7.23c-1 0-1.927-.332-2.712-.927l4.686-2.712c.285-.166.428-.404.428-.737v-6.898l1.974 1.142c.167.095.238.238.238.428v5.233c0 2.545-1.974 4.472-4.614 4.472zm-5.637-5.303l-4.544-2.617c-1.308-.761-2.188-2.378-2.188-3.948A4.482 4.482 0 014.21 6.327v5.423c0 .333.143.571.428.738l5.947 3.449-1.95 1.118a.432.432 0 01-.476 0zm-.262 3.9c-2.688 0-4.662-2.021-4.662-4.519 0-.19.024-.38.047-.57l4.686 2.71c.286.167.571.167.856 0l5.97-3.448v2.26c0 .19-.07.333-.237.428l-4.543 2.616c-.619.357-1.356.523-2.117.523zm5.899 2.83a5.947 5.947 0 005.827-4.756C22.287 18.339 24 15.84 24 13.296c0-1.665-.713-3.282-1.998-4.448.119-.5.19-.999.19-1.498 0-3.401-2.759-5.947-5.946-5.947-.642 0-1.26.095-1.88.31A5.962 5.962 0 0010.205 0a5.947 5.947 0 00-5.827 4.757C1.713 5.447 0 7.945 0 10.49c0 1.666.713 3.283 1.998 4.448-.119.5-.19 1-.19 1.499 0 3.401 2.759 5.946 5.946 5.946.642 0 1.26-.095 1.88-.309a5.96 5.96 0 004.162 1.713z"/></symbol><symbol id="l-claude" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M4.709 15.955l4.72-2.647.08-.23-.08-.128H9.2l-.79-.048-2.698-.073-2.339-.097-2.266-.122-.571-.121L0 11.784l.055-.352.48-.321.686.06 1.52.103 2.278.158 1.652.097 2.449.255h.389l.055-.157-.134-.098-.103-.097-2.358-1.596-2.552-1.688-1.336-.972-.724-.491-.364-.462-.158-1.008.656-.722.881.06.225.061.893.686 1.908 1.476 2.491 1.833.365.304.145-.103.019-.073-.164-.274-1.355-2.446-1.446-2.49-.644-1.032-.17-.619a2.97 2.97 0 01-.104-.729L6.283.134 6.696 0l.996.134.42.364.62 1.414 1.002 2.229 1.555 3.03.456.898.243.832.091.255h.158V9.01l.128-1.706.237-2.095.23-2.695.08-.76.376-.91.747-.492.584.28.48.685-.067.444-.286 1.851-.559 2.903-.364 1.942h.212l.243-.242.985-1.306 1.652-2.064.73-.82.85-.904.547-.431h1.033l.76 1.129-.34 1.166-1.064 1.347-.881 1.142-1.264 1.7-.79 1.36.073.11.188-.02 2.856-.606 1.543-.28 1.841-.315.833.388.091.395-.328.807-1.969.486-2.309.462-3.439.813-.042.03.049.061 1.549.146.662.036h1.622l3.02.225.79.522.474.638-.079.485-1.215.62-1.64-.389-3.829-.91-1.312-.329h-.182v.11l1.093 1.068 2.006 1.81 2.509 2.33.127.578-.322.455-.34-.049-2.205-1.657-.851-.747-1.926-1.62h-.128v.17l.444.649 2.345 3.521.122 1.08-.17.353-.608.213-.668-.122-1.374-1.925-1.415-2.167-1.143-1.943-.14.08-.674 7.254-.316.37-.729.28-.607-.461-.322-.747.322-1.476.389-1.924.315-1.53.286-1.9.17-.632-.012-.042-.14.018-1.434 1.967-2.18 2.945-1.726 1.845-.414.164-.717-.37.067-.662.401-.589 2.388-3.036 1.44-1.882.93-1.086-.006-.158h-.055L4.132 18.56l-1.13.146-.487-.456.061-.746.231-.243 1.908-1.312-.006.006z"/></symbol><symbol id="l-higgsfield" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18.3498 9.83713L18.3339 9.65759C18.1831 7.93447 17.0963 4.69261 14.0816 4.69261C11.8445 4.69261 10.1545 6.97097 8.66311 8.97967C7.47302 10.5883 6.4419 11.9683 5.3073 11.9683C5.00574 11.9357 4.61708 11.7805 4.3792 11.4294C4.16497 11.1108 4.10948 10.7026 4.22046 10.2126C4.39489 9.43684 5.39463 8.7182 6.44963 7.95063C7.02864 7.54238 7.6238 7.10955 8.03634 6.69311C9.22643 5.5091 9.82932 4.65164 9.82932 3.2717C9.82932 1.89176 9.09157 1.20565 8.47276 0.911636C7.23514 0.323844 5.41851 0.666781 4.26026 1.69583C4.08583 1.85922 3.91117 2.01418 3.75243 2.16119C2.58622 3.23097 1.80094 3.95781 0 3.40232V5.63972C2.38791 6.72588 4.39512 4.65164 5.15675 3.69633C5.74372 3.06758 6.36253 2.70006 6.82283 2.70006H6.84671C7.05298 2.70825 7.22741 2.78995 7.35454 2.93696C7.56081 3.18204 7.64018 3.46786 7.60038 3.78622C7.51305 4.45594 6.83875 5.23967 5.60113 6.09713C4.14928 7.10159 1.7218 8.78374 1.53122 10.8987C1.3884 12.4177 2.15003 13.9365 3.34012 14.5243C6.11669 15.8798 7.80665 13.5444 9.5994 11.0783C10.9719 9.1756 12.273 7.37103 14.0818 7.37103C15.7081 7.37103 16.311 8.75916 16.311 9.63301V9.80459L16.1523 9.83713C12.2095 10.5558 10.0595 14.3611 10.0595 16.1167C10.0595 17.8724 11.5034 19.375 13.2804 19.375C15.359 19.375 17.9293 17.5458 18.3419 12.4013L18.3578 12.2136H20V9.83737H18.3498V9.83713ZM16.1998 12.4746C15.8826 15.5531 14.3513 16.9904 13.4232 16.9904C13.0027 16.9904 12.4158 16.631 12.4158 15.9615C12.4158 15.2104 13.5026 12.932 15.946 12.2543L16.2316 12.1808L16.1998 12.4748V12.4746Z"/></symbol><symbol id="l-elevenlabs" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M5 0h5v24H5V0zM14 0h5v24h-5V0z"/></symbol><symbol id="l-blender" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12.51 13.214c.046-.8.438-1.506 1.03-2.006a3.424 3.424 0 0 1 2.212-.79c.85 0 1.631.3 2.211.79.592.5.983 1.206 1.028 2.005.045.823-.285 1.586-.865 2.153a3.389 3.389 0 0 1-2.374.938 3.393 3.393 0 0 1-2.376-.938c-.58-.567-.91-1.33-.865-2.152M7.35 14.831c.006.314.106.922.256 1.398a7.372 7.372 0 0 0 1.593 2.757 8.227 8.227 0 0 0 2.787 2.001 8.947 8.947 0 0 0 3.66.76 8.964 8.964 0 0 0 3.657-.772 8.285 8.285 0 0 0 2.785-2.01 7.428 7.428 0 0 0 1.592-2.762 6.964 6.964 0 0 0 .25-3.074 7.123 7.123 0 0 0-1.016-2.779 7.764 7.764 0 0 0-1.852-2.043h.002L13.566 2.55l-.02-.015c-.492-.378-1.319-.376-1.86.002-.547.382-.609 1.015-.123 1.415l-.001.001 3.126 2.543-9.53.01h-.013c-.788.001-1.545.518-1.695 1.172-.154.665.38 1.217 1.2 1.22V8.9l4.83-.01-8.62 6.617-.034.025c-.813.622-1.075 1.658-.563 2.313.52.667 1.625.668 2.447.004L7.414 14s-.069.52-.063.831zm12.09 1.741c-.97.988-2.326 1.548-3.795 1.55-1.47.004-2.827-.552-3.797-1.538a4.51 4.51 0 0 1-1.036-1.622 4.282 4.282 0 0 1 .282-3.519 4.702 4.702 0 0 1 1.153-1.371c.942-.768 2.141-1.183 3.396-1.185 1.256-.002 2.455.41 3.398 1.175.48.391.87.854 1.152 1.367a4.28 4.28 0 0 1 .522 1.706 4.236 4.236 0 0 1-.239 1.811 4.54 4.54 0 0 1-1.035 1.626"/></symbol><symbol id="l-midjourney" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M22.369 17.676c-1.387 1.259-3.17 2.378-5.332 3.417.044.03.086.057.13.083l.018.01.019.012c.216.123.42.184.641.184.222 0 .426-.061.642-.184l.018-.011.019-.011c.14-.084.266-.178.492-.366l.178-.148c.279-.232.426-.342.625-.456.304-.174.612-.266.949-.266.337 0 .645.092.949.266l.023.014c.188.109.334.219.602.442l.178.148c.221.184.346.278.483.36l.028.017.018.01c.21.12.407.181.62.185h.022a.31.31 0 110 .618c-.337 0-.645-.092-.95-.266a3.137 3.137 0 01-.09-.054l-.022-.014-.022-.013-.02-.014a5.356 5.356 0 01-.49-.377l-.159-.132a3.836 3.836 0 00-.483-.36l-.027-.017-.019-.01a1.256 1.256 0 00-.641-.185c-.222 0-.426.061-.641.184l-.02.011-.018.011c-.14.084-.266.178-.492.366l-.158.132a5.125 5.125 0 01-.51.39l-.022.014-.022.014-.09.054a1.868 1.868 0 01-.95.266c-.337 0-.644-.092-.949-.266a3.137 3.137 0 01-.09-.054l-.022-.014-.022-.013-.026-.017a4.881 4.881 0 01-.425-.325.308.308 0 01-.12-.1l-.098-.081a3.836 3.836 0 00-.483-.36l-.027-.017-.019-.01a1.256 1.256 0 00-.641-.185c-.222 0-.426.061-.642.184l-.018.011-.019.011c-.14.084-.266.178-.492.366l-.158.132a5.125 5.125 0 01-.51.39l-.023.014-.022.014-.09.054A1.868 1.868 0 0112 22c-.337 0-.645-.092-.949-.266a3.137 3.137 0 01-.09-.054l-.022-.014-.022-.013-.021-.014a5.356 5.356 0 01-.49-.377l-.158-.132a3.836 3.836 0 00-.483-.36l-.028-.017-.018-.01a1.256 1.256 0 00-.642-.185c-.221 0-.425.061-.641.184l-.019.011-.018.011c-.141.084-.266.178-.492.366l-.158.132a5.125 5.125 0 01-.511.39l-.022.014-.022.014-.09.054a1.868 1.868 0 01-.986.264c-.746-.09-1.319-.38-1.89-.866l-.035-.03c-.047-.041-.118-.106-.192-.174l-.196-.181-.107-.1-.011-.01a1.531 1.531 0 00-.336-.253.313.313 0 00-.095-.03h-.005c-.119.022-.238.059-.361.11a.308.308 0 01-.077.061l-.008.005a.309.309 0 01-.126.034 5.66 5.66 0 00-.774.518l-.416.324-.055.043a6.542 6.542 0 01-.324.236c-.305.207-.552.315-.8.315a.31.31 0 01-.01-.618h.01c.09 0 .235-.062.438-.198l.04-.027c.077-.054.163-.117.27-.199l.385-.301.06-.047c.268-.206.506-.373.73-.505l-.633-1.21a.309.309 0 01.254-.451l20.287-1.305a.309.309 0 01.228.537zm-1.118.14L2.369 19.03l.423.809c.128-.045.256-.078.388-.1a.31.31 0 01.052-.005c.132 0 .26.032.386.093.153.073.294.179.483.35l.016.015.092.086.144.134.097.089c.065.06.125.114.16.144.485.418.948.658 1.554.736h.011a1.25 1.25 0 00.6-.172l.021-.011.019-.011.018-.011c.141-.084.266-.178.492-.366l.178-.148c.279-.232.426-.342.625-.456.305-.174.612-.266.95-.266.336 0 .644.092.948.266l.023.014c.188.109.335.219.603.442l.177.148c.222.184.346.278.484.36l.027.017.019.01c.215.124.42.185.641.185.222 0 .426-.061.641-.184l.019-.011.018-.011c.141-.084.267-.178.493-.366l.177-.148c.28-.232.427-.342.626-.456.304-.174.612-.266.949-.266.337 0 .644.092.949.266l.025.015c.187.109.334.22.603.443 1.867-.878 3.448-1.811 4.73-2.832l.02-.016zM3.653 2.026C6.073 3.06 8.69 4.941 10.8 7.258c2.46 2.7 4.109 5.828 4.637 9.149a.31.31 0 01-.421.335c-2.348-.945-4.54-1.258-6.59-1.02-1.739.2-3.337.792-4.816 1.703-.294.182-.62-.182-.405-.454 1.856-2.355 2.581-4.99 2.343-7.794-.195-2.292-1.031-4.61-2.284-6.709a.31.31 0 01.388-.442zM10.04 4.45c1.778.543 3.892 2.102 5.782 4.243 1.984 2.248 3.552 4.934 4.347 7.582a.31.31 0 01-.401.38l-.022-.01-.386-.154a10.594 10.594 0 00-.291-.112l-.016-.006c-.68-.247-1.199-.291-1.944-.101a.31.31 0 01-.375-.218C15.378 11.123 13.073 7.276 9.775 5c-.291-.201-.072-.653.266-.55zM4.273 2.996l.008.015c1.028 1.94 1.708 4.031 1.885 6.113.213 2.513-.31 4.906-1.673 7.092l-.02.031.003-.001c1.198-.581 2.47-.969 3.825-1.132l.055-.006c1.981-.23 4.083.029 6.309.837l.066.025-.007-.039c-.593-2.95-2.108-5.737-4.31-8.179l-.07-.078c-1.785-1.96-3.944-3.6-6.014-4.65l-.057-.028zm7.92 3.238l.048.048c2.237 2.295 3.885 5.431 4.974 9.191l.038.132.022-.004c.71-.133 1.284-.063 1.963.18l.027.01.066.024.046.018-.025-.073c-.811-2.307-2.208-4.62-3.936-6.594l-.058-.065c-1.02-1.155-2.103-2.132-3.15-2.856l-.015-.011z"/></symbol><symbol id="l-nanobanana" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M8.342 13.16H3.455c-.513 0-.772-.639-.408-1.012l1.608-1.653a3.166 3.166 0 014.565 0l.513.527.006-.015.038.017c.735-1.93.786-2.809.783-5.007v-.275c-.01-1.782-.02-3.935 1.965-4.22 2.603-.375 4.504 4.219 4.815 8.299a3.166 3.166 0 013.38.774l1.609 1.653c.365.375.106 1.012-.407 1.012H19.27c.072.264.11.542.11.828v5.664c0 .914-.994 1.292-1.602.576-.229-.27-1.067-1.25-2.155-2.52-2.92 4.183-10.266 6.462-12.34 3.006a.915.915 0 01-.05 0h-.743a.991.991 0 110-1.982h.246c.014-1.687 1.23-3.148 2.846-3.783a7.448 7.448 0 002.76-1.889zm7.543-2.145c0-.127-.001-.256-.005-.388a15.693 15.693 0 00-.632-3.939c-.38-1.282-.887-2.33-1.425-2.992-.545-.671-.906-.715-1.085-.69-.223.032-.292.098-.322.129-.05.052-.135.176-.209.45-.152.567-.15 1.286-.147 2.186v.244c.002 1.134-.009 2.028-.145 2.92a11.292 11.292 0 01-.537 2.08h4.507zm-3.468 3.056c-1.636 3.166-4.981 4.71-8.118 4.87a.562.562 0 00.057 1.124c3.294-.169 6.921-1.749 8.845-5.081l-.784-.913z"/></symbol><symbol id="l-kling" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M5.493 21.234c-1.112-1.451-1.109-4.263-.081-7.459l-4.557-2.63a1.683 1.683 0 01-.85-1.304 1.505 1.505 0 01.08-.622 13.18 13.18 0 011.037-2.255c3.476-6.02 10.916-8.23 16.619-4.938.46.266.82.67 1.081 1.184.785 1.545.685 4.096-.234 6.954l4.557 2.631c.339.196.596.492.736.832a1.53 1.53 0 01.034 1.093 13.146 13.146 0 01-1.037 2.255c-3.476 6.02-10.916 8.23-16.619 4.938a2.6 2.6 0 01-.766-.68zm11.096-6.615c-2.073 3.591-5.808 5.316-8.343 3.852-1.267-.731-1.994-2.122-2.145-3.778-.095-1.035.036-2.173.4-3.32.217-.684.517-1.37.902-2.039l.008-.014c2.073-3.59 5.808-5.315 8.343-3.852.633.366 1.13.895 1.49 1.54.986 1.772.922 4.415-.285 6.914-.111.23-.232.457-.362.683l-.008.014z"/></symbol><symbol id="l-bytedance" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M14.944 18.587l-1.704-.445V10.01l1.824-.462c1-.254 1.84-.461 1.88-.453.032 0 .056 2.235.056 4.972v4.973l-.176-.008c-.104 0-.952-.207-1.88-.446z"/><path fill-rule="evenodd" d="M7 16.542c0-2.736.024-4.98.064-4.98.032-.008.872.2 1.88.454l1.816.461-.016 4.05-.024 4.049-1.632.422c-.896.23-1.736.445-1.856.469L7 21.523v-4.98z"/><path fill-rule="evenodd" d="M19.24 12.477c0-9.03.008-9.515.144-9.475.072.024.784.207 1.576.406.792.207 1.576.405 1.744.445l.296.08-.016 8.56-.024 8.568-1.624.414c-.888.23-1.728.437-1.856.47l-.24.055v-9.523z"/><path fill-rule="evenodd" d="M1 12.509c0-4.678.024-8.505.064-8.505.032 0 .872.207 1.872.454l1.824.461v7.582c0 4.16-.016 7.574-.032 7.574-.024 0-.872.215-1.88.47L1 21.013v-8.505z"/></symbol></svg>
+<div class="room" aria-hidden="true"><canvas id="waves"></canvas></div>
+
 <main class="app">
-  <form id="form" novalidate>
-    <div class="step">
-      <div class="head"><h1>تولید محتوا<br>با هوش مصنوعی</h1></div>
-      <div class="fees" id="fees" role="radiogroup" aria-label="نوع ثبت‌نام" aria-describedby="err">
-        <label class="glass pill opt"><input type="radio" name="type" value="دانشجوی عکاسی"><i></i><span>دانشجوی عکاسی</span><b>۷۰۰٬۰۰۰ تومان</b></label>
-        <label class="glass pill opt"><input type="radio" name="type" value="دانشجوی غیرعکاسی"><i></i><span>دانشجوی غیرعکاسی</span><b>۱٬۲۰۰٬۰۰۰ تومان</b></label>
-        <label class="glass pill opt"><input type="radio" name="type" value="غیردانشجو"><i></i><span>غیردانشجو</span><b>۱٬۵۰۰٬۰۰۰ تومان</b></label>
-        <div class="card" id="card" role="group" aria-labelledby="cardTitle" hidden>
-          <p id="cardTitle">عکس کارت دانشجویی</p>
-          <div class="glass frame" id="frame" hidden><video id="cam" playsinline muted hidden></video><img id="pic" alt="عکس کارت انتخاب‌شده" hidden><button class="glass" type="button" id="delBtn" aria-label="حذف عکس" hidden>×</button></div>
-          <div class="pair"><button class="glass pill opt" type="button" id="camBtn">گرفتن عکس</button><button class="glass pill opt" type="button" id="galBtn">انتخاب از گالری</button></div>
-          <input type="file" id="camFile" accept="image/*" capture="environment" hidden><input type="file" id="galFile" accept="image/*" hidden></div>
+  <nav class="about" id="about" aria-label="درباره‌ی دوره"><button type="button" data-open="syllabus" aria-haspopup="dialog" aria-label="سرفصل‌های دوره"><span class="long">سرفصل‌های دوره</span><span class="short">سرفصل‌ها</span></button><button type="button" data-open="teacher" aria-haspopup="dialog" aria-label="آشنایی با مدرس"><span class="long">آشنایی با مدرس</span><span class="short">مدرس</span></button><button type="button" data-open="tools" aria-haspopup="dialog" aria-label="آشنایی با ابزارها"><span class="long">آشنایی با ابزارها</span><span class="short">ابزارها</span></button></nav>
+  <div id="main">
+    <p class="brand" id="brand" hidden><b>تولید محتوا با هوش مصنوعی</b>انجمن علمی عکاسی دانشکده هنرهای زیبا، دانشگاه تهران</p>
+    <div class="bar" id="bar" hidden><div class="seg" id="seg" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p id="count"></p></div>
+
+    <form id="form" novalidate>
+      <div class="step" data-name="مشخصات">
+        <div><h1><span>تولید محتوا</span> <br><span>با هوش مصنوعی</span></h1>
+        <p class="sub">انجمن علمی عکاسی، <br>دانشکده هنرهای زیبا، دانشگاه تهران</p></div>
+        <div class="group"><label for="name">نام و نام خانوادگی</label><input class="box" id="name" name="name" autocomplete="name" maxlength="80" enterkeyhint="next" aria-describedby="e-name"><p class="err" id="e-name" role="alert"></p></div>
+        <div class="group"><label for="phone">شماره‌ی تلگرام</label><input class="box" id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="09xxxxxxxxx" enterkeyhint="next" aria-describedby="e-phone"><p class="err" id="e-phone" role="alert"></p></div>
       </div>
-      <div class="ctl"><button class="glass pill" id="start">ثبت‌نام</button></div>
-    </div>
-    <div class="step"><div class="head"><h2><label for="name">نام و نام خانوادگی</label></h2></div>
-      <div class="ctl"><div class="glass pill field"><input id="name" name="name" autocomplete="name" maxlength="80" enterkeyhint="next" aria-describedby="err"></div></div></div>
-    <div class="step"><div class="head"><h2><label for="phone">شماره‌ی موبایل</label></h2></div>
-      <div class="ctl"><div class="glass pill field"><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="09xxxxxxxxx" enterkeyhint="next" aria-describedby="err"></div></div></div>
-    <div class="step"><div class="head"><h2><label for="major">رشته‌ی تحصیلی</label></h2></div>
-      <div class="ctl"><div class="glass pill field"><input id="major" name="major" maxlength="80" enterkeyhint="next" aria-describedby="err"></div></div></div>
-    <div class="step"><div class="head"><h2 id="q4" tabindex="-1">مقطع</h2></div>
-      <div class="ctl list" role="radiogroup" aria-labelledby="q4" aria-describedby="err">
-        <label class="glass pill opt"><input type="radio" name="grade" value="کاردانی">کاردانی</label>
-        <label class="glass pill opt"><input type="radio" name="grade" value="کارشناسی">کارشناسی</label>
-        <label class="glass pill opt"><input type="radio" name="grade" value="کارشناسی ارشد">کارشناسی ارشد</label>
-        <label class="glass pill opt"><input type="radio" name="grade" value="دکترا">دکترا</label></div></div>
-    <div class="step"><div class="head"><h2 id="q5" tabindex="-1">در کدام دوره شرکت می‌کنید؟</h2></div>
-      <div class="ctl list" role="radiogroup" aria-labelledby="q5" aria-describedby="err">
-        <label class="glass pill opt"><input type="radio" name="course" value="دوره‌ی اول: تصویرسازی سینمایی">دوره‌ی اول: تصویرسازی سینمایی</label>
-        <label class="glass pill opt"><input type="radio" name="course" value="دوره‌ی دوم: ویدئوسازی حرفه‌ای">دوره‌ی دوم: ویدئوسازی حرفه‌ای</label>
-        <label class="glass pill opt"><input type="radio" name="course" value="هر دو دوره">هر دو دوره</label></div></div>
-    <div class="step"><div class="head"><h2 id="q6" tabindex="-1">چقدر با ابزارهای هوش مصنوعی کار کرده‌اید؟</h2></div>
-      <div class="ctl list" role="radiogroup" aria-labelledby="q6" aria-describedby="err">
-        <label class="glass pill opt"><input type="radio" name="skill" value="تازه شروع می‌کنم">تازه شروع می‌کنم</label>
-        <label class="glass pill opt"><input type="radio" name="skill" value="کمی کار کرده‌ام">کمی کار کرده‌ام</label>
-        <label class="glass pill opt"><input type="radio" name="skill" value="زیاد کار می‌کنم">زیاد کار می‌کنم</label></div></div>
-    <div class="step"><div class="head"><h2><label for="note">توضیح یا سؤالی دارید؟</label></h2></div>
-      <div class="ctl"><div class="glass field"><textarea id="note" name="note" maxlength="600" placeholder="اختیاری" aria-describedby="err"></textarea></div></div></div>
-    <button class="glass orb" id="next" aria-label="بعدی"><svg class="arrow" id="arrow" viewBox="0 0 24 24"><path d="M12 20.500v-17M4.500 11 12 3.500l7.500 7.500"/></svg><svg class="tick" viewBox="0 0 24 24"><path pathLength="1" d="m4 12.500 5.500 5.500L20 7"/></svg><i style="--x:12px"></i><i style="--x:0px;--w:.13s"></i><i style="--x:-12px;--w:.26s"></i></button>
-    <p class="err" id="err" role="alert"></p>
-  </form>
 
-  <section id="done" hidden>
-    <div class="head"><span class="glass orb" aria-hidden="true"><svg class="tick" viewBox="0 0 24 24"><path pathLength="1" d="m4 12.500 5.500 5.500L20 7"/></svg></span><h2 id="doneTitle" tabindex="-1">ثبت‌نام انجام شد</h2></div>
-    <div class="body"><p class="sum" id="sum"></p><p class="note">اگر چیزی اشتباه است، با همین شماره دوباره ثبت‌نام کنید؛ آخرین ثبت‌نام شما حساب می‌شود.</p><button class="glass pill" id="again" type="button">ثبت‌نام نفر بعدی</button></div>
-  </section>
+      <div class="step" data-name="تحصیلات" hidden>
+        <h2 tabindex="-1">رشته و مقطع</h2>
+        <div class="group"><label for="major">رشته‌ی تحصیلی</label><input class="box" id="major" name="major" maxlength="80" enterkeyhint="next" aria-describedby="e-major"><p class="err" id="e-major" role="alert"></p></div>
+        <div class="group two" role="radiogroup" aria-labelledby="l-grade" aria-describedby="e-grade"><p class="lab wide" id="l-grade">مقطع</p>
+          <label class="opt"><input type="radio" name="grade" value="کاردانی"><i></i><span>کاردانی</span></label>
+          <label class="opt"><input type="radio" name="grade" value="کارشناسی"><i></i><span>کارشناسی</span></label>
+          <label class="opt"><input type="radio" name="grade" value="کارشناسی ارشد"><i></i><span>کارشناسی ارشد</span></label>
+          <label class="opt"><input type="radio" name="grade" value="دکترا"><i></i><span>دکترا</span></label>
+          <label class="opt wide"><input type="radio" name="grade" value="دانشجو نیستم"><i></i><span>دانشجو نیستم</span></label>
+          <p class="err wide" id="e-grade" role="alert"></p></div>
+      </div>
 
-  <footer><p class="org">انجمن علمی عکاسی<br>دانشکده هنرهای زیبا، دانشگاه تهران</p><div class="nav" id="nav" hidden><button id="prev" type="button">قبلی</button><span id="count"></span></div></footer>
+      <div class="step" data-name="میزان آشنایی" hidden>
+        <h2 tabindex="-1" id="q-skill">چقدر با ابزارهای هوش مصنوعی کار کرده‌اید؟</h2>
+        <div class="group" role="radiogroup" aria-labelledby="q-skill" aria-describedby="e-skill">
+          <label class="opt"><input type="radio" name="skill" value="تازه شروع می‌کنم"><i></i><span>تازه شروع می‌کنم</span></label>
+          <label class="opt"><input type="radio" name="skill" value="کمی کار کرده‌ام"><i></i><span>کمی کار کرده‌ام</span></label>
+          <label class="opt"><input type="radio" name="skill" value="زیاد کار می‌کنم"><i></i><span>زیاد کار می‌کنم</span></label>
+          <p class="err" id="e-skill" role="alert"></p></div>
+        <div class="group"><label for="note">توضیح یا سؤال (اختیاری)</label><textarea class="box" id="note" name="note" maxlength="600"></textarea></div>
+      </div>
+
+      <div class="step" data-name="دوره و هزینه" hidden>
+        <h2 tabindex="-1">دوره و هزینه</h2>
+        <div class="group three" role="radiogroup" aria-labelledby="q-type" aria-describedby="e-type"><p class="lab wide" id="q-type">دانشجو هستید؟</p>
+          <label class="opt"><input type="radio" name="type" value="دانشجوی عکاسی"><i></i><span>دانشجوی عکاسی</span></label>
+          <label class="opt"><input type="radio" name="type" value="دانشجوی غیرعکاسی"><i></i><span>دانشجوی غیرعکاسی</span></label>
+          <label class="opt"><input type="radio" name="type" value="غیردانشجو"><i></i><span>غیردانشجو</span></label>
+          <p class="err wide" id="e-type" role="alert"></p></div>
+        <div class="group" id="courses" role="radiogroup" aria-labelledby="q-course" aria-describedby="e-course"><p class="lab" id="q-course">در کدام دوره شرکت می‌کنید؟</p>
+          <label class="opt"><input type="radio" name="course" value="دوره‌ی اول: تصویرسازی سینمایی"><i></i><span>دوره‌ی اول: تصویرسازی سینمایی</span></label>
+          <label class="opt"><input type="radio" name="course" value="دوره‌ی دوم: ویدئوسازی حرفه‌ای"><i></i><span>دوره‌ی دوم: ویدئوسازی حرفه‌ای</span></label>
+          <label class="opt"><input type="radio" name="course" value="هر دو دوره"><i></i><span>هر دو دوره</span></label>
+          <div class="more" id="more" hidden>
+            <p class="fee" role="status"><span id="feeFor"></span><b id="fee"></b></p>
+            <div class="group card" id="card" role="group" aria-labelledby="cardTitle" aria-describedby="e-card" hidden>
+          <p id="cardTitle" class="lab">عکس کارت دانشجویی</p>
+          <div class="frame" id="frame" hidden><video id="cam" playsinline muted hidden></video><img id="pic" alt="عکس کارت انتخاب‌شده" hidden><button type="button" id="delBtn" aria-label="حذف عکس" hidden>×</button></div>
+              <div class="pair"><button class="btn ghost" type="button" id="galBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 16l4.500-4.500 4 4 2.500-2.500 5 5M15.500 9.500h.01"/></svg><span>گالری</span></button><button class="btn ghost" type="button" id="camBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3.500L9 5.500h6L16.500 8H20v11H4zM12 16.500a3.300 3.300 0 1 0 0-6.600 3.300 3.300 0 0 0 0 6.600z"/></svg><span id="camText">دوربین</span></button></div>
+              <input type="file" id="camFile" accept="image/*" capture="environment" hidden><input type="file" id="galFile" accept="image/*" hidden>
+          <p class="err" id="e-card" role="alert"></p></div>
+            <section class="syl" id="syl1" hidden><h3>دوره‌ی اول: تصویرسازی سینمایی با هوش مصنوعی</h3><ul class="facts"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 5h17v11h-17zM9 20h6M12 16v4"/></svg>دو جلسه‌ی دوساعته‌ی مجازی</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14v14H5zM5 10.500h14M9 3.500V8M15 3.500V8"/></svg>شنبه و یکشنبه، ساعت ۸ تا ۱۰</li></ul><ol><li><b>هوش مصنوعی چگونه تصویر می‌سازد</b><ul><li>مسیر نویز تا تصویر، به زبان ساده</li><li><bdi>Seed</bdi> چیست و چرا یک پرامپت هر بار نتیجه‌ی متفاوتی می‌دهد</li></ul></li><li><b>آشنایی با چت‌بات‌ها: <bdi>Claude</bdi> و <bdi>ChatGPT</bdi></b><ul><li>آشنایی با <bdi>ChatGPT</bdi></li><li>کار با <bdi>Claude</bdi>: <bdi>Skill</bdi>، فایل <bdi>MD</bdi> و اتصال به ابزارهای دیگر با <bdi>MCP</bdi></li></ul></li><li><b>مدل‌ها و ابزارهای ساخت تصویر</b><ul><li><bdi>GPT Image</bdi>، <bdi>Nano Banana</bdi>، <bdi>Seedream</bdi>، <bdi>Midjourney</bdi>، <bdi>Muse Image</bdi>&nbsp;و&nbsp;...</li><li>انتخاب مدل مناسب هر سبک</li></ul></li><li><b>کار با سایت <bdi>Higgsfield</bdi> و <bdi>Google Flow</bdi></b><ul><li>آشنایی با قابلیت‌ها و امکانات سایت</li></ul></li><li><b>اجرای چند پروژه‌ی عملی</b><ul><li>ساخت تصویر محصول</li><li>ساخت مدل انسانی</li><li>ساخت مدل انیمیشنی</li></ul></li><li><b>آشنایی با مدل‌های ویدئوسازی</b><ul><li><bdi>Seedance 2.5</bdi>، <bdi>Muse Video</bdi>، <bdi>HappyWan</bdi>، <bdi>Kling</bdi>&nbsp;و&nbsp;...</li></ul></li></ol></section>
+            <section class="syl" id="syl2" hidden><h3>دوره‌ی دوم: ویدئوسازی حرفه‌ای با هوش مصنوعی</h3><ul class="facts"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 5h17v11h-17zM9 20h6M12 16v4"/></svg>سه جلسه‌ی دوساعته‌ی مجازی</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14v14H5zM5 10.500h14M9 3.500V8M15 3.500V8"/></svg>بهمن‌ماه؛ زمان دقیق اطلاع داده خواهد شد</li></ul><ol><li><b>از ایده تا دکوپاژ</b><ul><li>نوشتن ایده و فیلم‌نامه‌ی کوتاه با کمک <bdi>Claude</bdi></li><li>تهیه‌ی فهرست نماها و استوری‌بورد</li></ul></li><li><b>کار تخصصی با مدل‌های ویدئوسازی</b><ul><li><bdi>Seedance 2.5</bdi>، <bdi>Muse Video</bdi>، <bdi>HappyWan</bdi>، <bdi>Kling</bdi>&nbsp;و&nbsp;...</li><li>شناخت توانایی هر مدل و انتخاب مدل مناسب هر استایل</li></ul></li><li><b>آشنایی با بلاک‌اوت (<bdi>Blockout</bdi>) برای کنترل دوربین</b><ul><li>چیدن صحنه با حجم‌های ساده‌ی سه‌بعدی در بلندر</li><li>تعیین زاویه و مسیر حرکت دوربین، پیش از ساخت ویدئو</li></ul></li><li><b>صداگذاری</b><ul><li>ساخت گفتار، موسیقی و افکت صوتی</li><li>کار با سایت <bdi>elevenlabs.io</bdi></li><li>دیالوگ و هماهنگی لب با صدا</li></ul></li><li><b>اجرای دو پروژه‌ی پایانی</b><ul><li>ساخت انیمیشن</li><li>ساخت فیلم کوتاه هایپررئال</li></ul></li></ol></section>
+          </div>
+          <p class="err" id="e-course" role="alert"></p></div>
+        <p class="help"><span>پشتیبانی تلگرام</span><a href="https://t.me/Diktator_y" target="_blank" rel="noopener" dir="ltr">@Diktator_y</a><a href="https://t.me/+989393776488" target="_blank" rel="noopener" dir="ltr">+98 939 377 6488</a></p>
+      </div>
+
+      <div class="acts"><button class="btn ghost" type="button" id="prev" hidden>قبلی</button><button class="btn go" id="next"><span id="nextText">شروع ثبت‌نام</span><span class="dots" aria-hidden="true"><i></i><i style="--w:.13s"></i><i style="--w:.26s"></i></span></button></div>
+      <p class="err" id="e-send" role="alert"></p>
+    </form>
+
+    <section class="last" id="done" hidden>
+      <h2 id="doneTitle" tabindex="-1">ثبت‌نام تکمیل شد</h2>
+      <p class="demo" id="demo" hidden>این نسخه پیش‌نمایش است و چیزی ارسال نشد.</p>
+      <p class="note main-note">در تلگرام به شما پیام می‌دهیم و تأیید ثبت‌نام را همان‌جا خبر می‌دهیم. به محض تأیید، کانال تلگرام دوره را هم برایتان می‌فرستیم.</p>
+      <p class="help"><span>پشتیبانی تلگرام</span><a href="https://t.me/Diktator_y" target="_blank" rel="noopener" dir="ltr">@Diktator_y</a><a href="https://t.me/+989393776488" target="_blank" rel="noopener" dir="ltr">+98 939 377 6488</a></p>
+      <p class="note">اگر چیزی اشتباه است، با همین شماره دوباره ثبت‌نام کنید؛ آخرین ثبت‌نام شما حساب می‌شود.</p>
+      <button class="btn ghost" id="again" type="button">ثبت‌نام نفر بعدی</button>
+    </section>
+  </div>
+
+  <aside class="scene" id="scene" aria-label="خلاصه‌ی ثبت‌نام">
+    <div class="spot" id="spot" aria-hidden="true"><canvas id="icons"></canvas></div>
+    <ol class="nav" id="nav"></ol>
+    <dl class="rows"><div><dt>نام</dt><dd id="t-name"></dd></div><div><dt>شماره‌ی تلگرام</dt><dd id="t-phone"></dd></div><div><dt>نوع ثبت‌نام</dt><dd id="t-type"></dd></div><div><dt>دوره</dt><dd id="t-course"></dd></div><div><dt>هزینه</dt><dd id="t-price"></dd></div></dl>
+  </aside>
+
+  <dialog class="sheet" id="aboutBox" aria-labelledby="aboutTitle">
+    <header><h2 id="aboutTitle"></h2><button type="button" id="aboutClose" aria-label="بستن"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+    <div class="inside" id="aboutBody" tabindex="-1"></div>
+  </dialog>
+
   <p id="say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></p>
   <noscript><a style="color:#fff" href="https://docs.google.com/forms/d/e/1FAIpQLSe-vWh3uFB8Fk6BOb-abDPKPa-cxuLQ2CzE9AYP_gm8ia0KIw/viewform">ثبت‌نام در فرم گوگل</a></noscript>
 </main>
@@ -171,28 +301,26 @@ footer{display:flex;justify-content:space-between;align-items:end;gap:16px;min-h
 <script>
 {
 const $ = id => document.getElementById(id);
-const form = $('form'), orb = $('next'), root = document.documentElement;
+const form = $('form'), root = document.documentElement, body = document.body;
 const calm = matchMedia('(prefers-reduced-motion: reduce)'), coarse = matchMedia('(pointer: coarse)');
 const wait = ms => new Promise(r => setTimeout(r, calm.matches ? Math.min(ms, 200) : ms));
-const fa = n => n.toLocaleString('fa-IR');
 
+/* answers are sent only from the real address; every other copy of this page is a preview and sends nothing */
+const LIVE = location.hostname === 'mohammad1110lar.github.io';
 /* where the student cards are stored (a Google Apps Script address); while it is empty the page does not ask for the student card */
-const PHOTOS = '';
-const fields = ['type', 'name', 'phone', 'major', 'grade', 'course', 'skill', 'note'];
-const steps = [...form.querySelectorAll('.step')], LAST = steps.length - 1;
-const ask = {type: 'یکی از سه گزینه را انتخاب کنید.', name: 'نام و نام خانوادگی را بنویسید.', phone: 'شماره باید ۱۱ رقم باشد و با ۰۹ شروع شود.', major: 'رشته‌ی تحصیلی را بنویسید.', grade: 'مقطع را انتخاب کنید.', course: 'یکی از دوره‌ها را انتخاب کنید.', skill: 'یکی از گزینه‌ها را انتخاب کنید.'};
-document.querySelectorAll('.list,.fees').forEach(l => [...l.children].forEach((c, i) => c.style.setProperty('--i', i + 1)));
+const PHOTOS = '', CARD = !!PHOTOS || !LIVE;
+/* fees in toman: one row for each kind of registration; the columns are the first course, the second course, both */
+const PRICE = {
+  'دانشجوی عکاسی': [550000, 850000, 1350000],
+  'دانشجوی غیرعکاسی': [650000, 1000000, 1500000],
+  'غیردانشجو': [900000, 1250000, 1950000]
+};
 
-/* the light: its place shows how far along the form is, and it leans towards the pointer */
-let at = 0, lean = [0, 0];
-function shine(k = at / LAST) {
-  $('light').style.transform = `translate(${(k * 100 + lean[0] * 9).toFixed(1)}vw,${(66 + k * 22 + lean[1] * 9).toFixed(1)}vh)`;
-}
-addEventListener('pointermove', e => {
-  lean = [e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1]; shine(done() ? 1 : undefined);
-  root.style.setProperty('--a', (lean[0] * 38).toFixed(0) + 'deg');
-}, {passive: true});
-const done = () => !$('done').hidden;
+/* ---------- questions ---------- */
+const STEPS = [['name', 'phone'], ['major', 'grade'], ['skill', 'note'], ['type', 'course', 'card']];
+const steps = [...form.querySelectorAll('.step')], LAST = steps.length - 1;
+const ask = {type: 'یکی از سه گزینه را انتخاب کنید.', name: 'نام و نام خانوادگی را بنویسید.', phone: 'شماره باید ۱۱ رقم باشد و با ۰۹ شروع شود.', major: 'رشته‌ی تحصیلی را بنویسید.', grade: 'مقطع را انتخاب کنید.', course: 'یکی از دوره‌ها را انتخاب کنید.', skill: 'یکی از گزینه‌ها را انتخاب کنید.', card: 'عکس کارت دانشجویی را اضافه کنید.'};
+steps.forEach(s => [...s.children].forEach((c, i) => c.style.setProperty('--i', i)));
 
 const latin = s => s.replace(/[۰-۹]/g, d => d.charCodeAt(0) - 1776).replace(/[٠-٩]/g, d => d.charCodeAt(0) - 1632);
 const mobile = s => {
@@ -200,61 +328,97 @@ const mobile = s => {
   return /^09\d{9}$/.test(n) ? n : '';
 };
 const type = () => form.elements.type.value, student = () => type().startsWith('دانشجو');
-/* what the first page already tells is filled in, not asked again */
-const known = f => f === 'major' && type() === 'دانشجوی عکاسی' ? 'عکاسی' : f === 'grade' && type() === 'غیردانشجو' ? 'دانشجو نیستم' : '';
-const path = () => steps.map((_, i) => i).filter(i => !known(fields[i]));
-const value = f => known(f) || (form.elements[f].value || '').trim();
-const cardMissing = () => PHOTOS && student() && !photo.data;
-const valid = i => { const f = fields[i]; if (!ask[f]) return true; const v = value(f); return f === 'type' ? !!v && !cardMissing() : f === 'phone' ? !!mobile(v) : f === 'name' ? v.length > 2 : !!v; };
-const tell = text => { $('err').textContent = text; };
-const why = i => i === 0 && type() ? 'عکس کارت دانشجویی را اضافه کنید.' : ask[fields[i]];
-const glow = () => orb.classList.toggle('ready', valid(at));
+const price = () => { const p = PRICE[type()]?.[[...form.elements.course].findIndex(c => c.checked)]; return p ? p.toLocaleString('fa-IR') + ' تومان' : ''; };
+const value = f => (form.elements[f].value || '').trim();
+const cardMissing = () => CARD && student() && !photo.data;
+const good = f => { if (!ask[f]) return true; if (f === 'card') return !cardMissing(); const v = value(f); return f === 'phone' ? !!mobile(v) : f === 'name' ? v.length > 2 : f === 'grade' ? !!v && !(student() && v === 'دانشجو نیستم') : !!v; };
+const valid = i => STEPS[i].every(good);
+const tell = (f, text) => { $('e-' + f).textContent = text; if (form.elements[f]?.classList?.contains('box')) form.elements[f].setAttribute('aria-invalid', !!text); };
 
-function show(i, error) {
-  const typing = document.activeElement?.matches('input:not([type=radio],[type=file]),textarea');
-  root.style.setProperty('--d', i < at ? 1 : -1); at = i; shine(); form.classList.toggle('first', !i);
+let at = 0, far = 0;
+const done = () => !$('done').hidden;
+
+/* ---------- the step list and the summary beside the form ---------- */
+$('nav').innerHTML = steps.map((s, i) => `<li><button type="button" data-i="${i}"><span>${s.dataset.name}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="m4 12.500 5.500 5.500L20 7"/></svg></button></li>`).join('');
+const items = [...$('nav').querySelectorAll('button')];
+$('nav').addEventListener('click', e => { const b = e.target.closest('button'); if (b && !busy()) go(+b.dataset.i); });
+const busy = () => form.classList.contains('sending');
+
+const put = (id, t) => { if ($(id).textContent !== t) $(id).textContent = t; };
+function panels() {
+  put('t-name', value('name')); put('t-phone', mobile(value('phone')).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d])); put('t-type', type()); put('t-course', value('course').replace(/^.*: /, '')); put('t-price', price()); put('feeFor', price() ? 'هزینه‌ی ' + value('course').split(':')[0] : 'برای دیدن هزینه، بالا مشخص کنید دانشجو هستید یا نه.'); put('fee', price());
+  put('count', `${(at + 1).toLocaleString('fa-IR')} از ${steps.length.toLocaleString('fa-IR')}`);
+  items.forEach((b, i) => {
+    const ok = i <= far && valid(i) && (i !== at || done()); b.classList.toggle('done', ok);
+    if (i === at && !done()) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+    b.disabled = done() || i > far;
+  });
+  [...$('seg').children].forEach((s, i) => s.classList.toggle('on', i <= at));
+}
+
+/* ---------- moving between steps ---------- */
+function show(i, errors) {
+  const side = [...$('scene').children], were = side.map(e => e.offsetWidth ? e.getBoundingClientRect().top + scrollY : NaN);
+  const wasTyping = document.activeElement?.matches('.box'); root.style.setProperty('--d', i < at ? 1 : -1);
+  if (at !== i) { push += i > at ? 1 : -1; if (i > at) icons?.spin(at); } at = i; far = Math.max(far, i);
   steps.forEach((s, k) => s.hidden = k !== i);
-  $('nav').hidden = !i; $('count').textContent = `${fa(path().indexOf(i))} از ${fa(path().length - 1)}`;
-  $('arrow').style.transform = i && i < LAST ? 'rotate(-90deg)' : '';
-  orb.setAttribute('aria-label', !i ? 'شروع ثبت‌نام' : i < LAST ? 'بعدی' : 'ثبت‌نام');
-  tell(error ? why(i) : ''); glow(); if (i) stopCam();
-  if (!i) return;
-  const text = steps[i].querySelector('input:not([type=radio],[type=file]),textarea');
-  if (!text) steps[i].querySelector('h2').focus({preventScroll: true});
-  else if (typing || !coarse.matches || i === 1) text.focus({preventScroll: true});
+  body.classList.toggle('start', !i); body.classList.toggle('atlast', i === LAST); body.classList.remove('ended');
+  $('brand').hidden = $('bar').hidden = $('prev').hidden = !i;
+  $('nextText').textContent = !i ? 'شروع ثبت‌نام' : i < LAST ? 'بعدی' : 'ثبت‌نام';
+  Object.keys(ask).forEach(f => tell(f, '')); tell('send', ''); if (errors) complain(); if (i !== LAST) stopCam();
+  /* who said they are not a student is not asked again */
+  if (i === LAST && !type() && value('grade') === 'دانشجو نیستم') form.elements.type.value = 'غیردانشجو';
+  panels(); mood(0);
+  if (!calm.matches) side.forEach((e, k) => { const d = were[k] - e.getBoundingClientRect().top - scrollY; if (d && e.offsetWidth) e.animate([{translate: `0 ${d}px`}, {translate: '0 0'}], {duration: 620, easing: 'cubic-bezier(.2,.8,.3,1)'}); });
+  if (!i && !errors) return;
+  scrollTo(0, 0);
+  const text = steps[i].querySelector('.group:not([hidden]) input.box');
+  if (text && (wasTyping || !coarse.matches)) text.focus({preventScroll: true}); else steps[i].querySelector('h2')?.focus({preventScroll: true});
 }
-function next() {
-  if (!valid(at)) {
-    tell(why(at)); const c = at ? steps[at].querySelector('.ctl') : $('fees'); c.classList.remove('nudge'); void c.offsetWidth; c.classList.add('nudge');
-    steps[at].querySelector('input:not([type=radio])')?.focus(); return;
-  }
-  if (at < LAST) return show(path()[path().indexOf(at) + 1]);
-  const bad = steps.findIndex((_, i) => !valid(i));
-  bad >= 0 ? show(bad, true) : send();
+function complain() {
+  const bad = STEPS[at].filter(f => !good(f)); bad.forEach(f => tell(f, ask[f]));
+  const g = $('e-' + bad[0])?.closest('.group'); if (!g) return;
+  g.classList.remove('nudge'); void g.offsetWidth; g.classList.add('nudge'); g.querySelector('.box')?.focus(); g.scrollIntoView({block: 'center', behavior: calm.matches ? 'auto' : 'smooth'});
 }
-form.addEventListener('submit', e => { e.preventDefault(); if (!form.classList.contains('sending')) next(); });
-$('prev').addEventListener('click', () => show(path()[path().indexOf(at) - 1]));
-form.addEventListener('input', e => { if (e.target.name === 'type') { tell(''); openCard(); } if (valid(at)) tell(''); glow(); });
+/* from the step list: back is always open, forward only while everything before it is complete */
+function go(i) { const stop = steps.findIndex((_, k) => k < i && !valid(k)); if (stop >= 0) return stop === at ? complain() : show(stop, true); show(i); }
+form.addEventListener('submit', e => {
+  e.preventDefault(); if (busy()) return;
+  if (!valid(at)) return complain();
+  if (at < LAST) return show(at + 1);
+  const bad = steps.findIndex((_, i) => !valid(i)); bad >= 0 ? show(bad, true) : send();
+});
+$('prev').addEventListener('click', () => show(at - 1));
+form.addEventListener('input', e => { const f = e.target.name; if (f && ask[f] && good(f)) tell(f, ''); panels(); if (f === 'type' || f === 'course') reveal(f); });
 
-/* the card box opens under the chosen kind of student; whatever is below glides down */
+/* the fee and the topics open under the chosen course, a moment later the student card box; whatever is below glides down */
 function glide(change) {
-  const all = [...document.querySelectorAll('.fees>.opt,#start,#next')], was = all.map(e => e.getBoundingClientRect().top); change();
-  if (!calm.matches) all.forEach((e, i) => { const d = was[i] - e.getBoundingClientRect().top; if (d) e.animate([{translate: `0 ${d}px`}, {translate: '0 0'}], {duration: 420, easing: 'cubic-bezier(.2,.8,.3,1)'}); });
+  const all = [...document.querySelectorAll('#courses>.opt,.help,#courses .syl')], was = all.map(e => e.offsetWidth ? e.getBoundingClientRect().top : NaN); change();
+  if (!calm.matches) all.forEach((e, i) => { const d = was[i] - e.getBoundingClientRect().top; if (d && Math.abs(d) < innerHeight) e.animate([{translate: `0 ${d}px`}, {translate: '0 0'}], {duration: 420, easing: 'cubic-bezier(.2,.8,.3,1)'}); });
 }
-function openCard() {
-  if (!PHOTOS) return;
-  glide(() => { stopCam(); $('card').hidden = !student(); if (student()) $('fees').querySelector(':checked').parentNode.after($('card')); });
+const drop = e => { if (!calm.matches) e.animate([{opacity: 0, transform: 'translateY(-12px)'}, {opacity: 1, transform: 'none'}], {duration: 440, easing: 'cubic-bezier(.2,.8,.3,1)'}); };
+let later = 0;
+function reveal(from) {
+  clearTimeout(later); const on = $('courses').querySelector(':checked'), wants = CARD && student() && !!on, was = !$('card').hidden; if (!wants) stopCam();
+  if (from === 'course' || !on) {
+    stopCam();
+    const label = on?.parentNode, top = label?.getBoundingClientRect().top;
+    glide(() => {
+      $('more').hidden = !on; if (!on) return; label.after($('more')); $('syl1').hidden = /دوم/.test(on.value); $('syl2').hidden = /اول/.test(on.value);
+      /* a long list that closes above must not carry the chosen course off the screen */
+      scrollBy(0, label.getBoundingClientRect().top - top);
+    });
+    if (on) { drop($('more')); const y = label.getBoundingClientRect().top; if (y > innerHeight * .4) scrollBy({top: y - innerHeight * .16, behavior: calm.matches ? 'auto' : 'smooth'}); }
+  } else drop($('fee').parentNode);
+  if (!wants) $('card').hidden = true; else if (!was) later = setTimeout(() => { glide(() => $('card').hidden = false); drop($('card')); }, calm.matches ? 0 : 520);
 }
-let tapped = 0;
-form.addEventListener('pointerdown', e => { if (e.target.closest('.opt')) tapped = performance.now(); });
-form.addEventListener('change', e => { const i = at; if (at && e.target.type === 'radio' && performance.now() - tapped < 1200) setTimeout(() => { if (at === i && !form.classList.contains('sending')) next(); }, 320); });
 
 /* the card: the phone's own camera or gallery; on a computer, the webcam inside the page */
 const photo = {data: '', sent: ''}; let stream = null;
 function setPhoto(data) {
   glide(() => { photo.data = data; photo.sent = ''; stopCam(); if (data) $('pic').src = data;
-  $('pic').hidden = $('delBtn').hidden = $('frame').hidden = !data; $('camBtn').textContent = data ? 'عکس دوباره' : 'گرفتن عکس'; });
-  if (data) tell(''); glow();
+  $('pic').hidden = $('delBtn').hidden = $('frame').hidden = !data; $('camText').textContent = data ? 'عکس دوباره' : 'دوربین'; });
+  if (data) tell('card', '');
 }
 function shrinkTo(src, w, h) {
   const k = Math.min(1, 1600 / Math.max(w, h)), c = document.createElement('canvas'); c.width = Math.round(w * k); c.height = Math.round(h * k);
@@ -262,33 +426,33 @@ function shrinkTo(src, w, h) {
   return c.toDataURL('image/jpeg', .85);
 }
 async function takeFile(e) {
-  const f = e.target.files[0]; e.target.value = ''; if (!f) return; tell('');
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return; tell('card', '');
   const url = URL.createObjectURL(f), im = new Image(); im.src = url;
-  try { await im.decode(); setPhoto(shrinkTo(im, im.naturalWidth, im.naturalHeight)); } catch { tell('این فایل باز نشد. یک عکس JPG یا PNG انتخاب کنید.'); }
+  try { await im.decode(); setPhoto(shrinkTo(im, im.naturalWidth, im.naturalHeight)); } catch { tell('card', 'این فایل باز نشد. یک عکس JPG یا PNG انتخاب کنید.'); }
   URL.revokeObjectURL(url);
 }
 function stopCam() {
   if (!stream) return; stream.getTracks().forEach(k => k.stop()); stream = null;
-  $('cam').hidden = true; $('cam').srcObject = null; $('pic').hidden = $('delBtn').hidden = $('frame').hidden = !photo.data; $('camBtn').textContent = photo.data ? 'عکس دوباره' : 'گرفتن عکس';
+  $('cam').hidden = true; $('cam').srcObject = null; $('pic').hidden = $('delBtn').hidden = $('frame').hidden = !photo.data; $('camText').textContent = photo.data ? 'عکس دوباره' : 'دوربین';
 }
-if (PHOTOS) {
+if (CARD) {
   $('camFile').addEventListener('change', takeFile); $('galFile').addEventListener('change', takeFile);
   $('galBtn').addEventListener('click', () => { stopCam(); $('galFile').click(); });
   $('delBtn').addEventListener('click', () => { setPhoto(''); $('camBtn').focus(); });
   $('camBtn').addEventListener('click', async () => {
-    const v = $('cam'); tell('');
+    const v = $('cam'); tell('card', '');
     if (stream) return v.videoWidth && setPhoto(shrinkTo(v, v.videoWidth, v.videoHeight));
     if (coarse.matches || !navigator.mediaDevices?.getUserMedia) return $('camFile').click();
     try {
       stream = await navigator.mediaDevices.getUserMedia({video: {facingMode: 'environment', width: {ideal: 1280}}});
-      if (at || !student()) return stopCam();
-      v.srcObject = stream; glide(() => { v.hidden = $('frame').hidden = false; $('pic').hidden = $('delBtn').hidden = true; }); $('camBtn').textContent = 'ثبت عکس'; await v.play();
-    } catch { stopCam(); tell('دوربین باز نشد. اجازه‌ی دوربین را بدهید یا از گالری انتخاب کنید.'); }
+      if (at !== LAST || !student()) return stopCam();
+      v.srcObject = stream; glide(() => { v.hidden = $('frame').hidden = false; $('pic').hidden = $('delBtn').hidden = true; }); $('camText').textContent = 'ثبت عکس'; await v.play();
+    } catch { stopCam(); tell('card', 'دوربین باز نشد. اجازه‌ی دوربین را بدهید یا از گالری انتخاب کنید.'); }
   });
 }
 const limit = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(no, ms))]);
 const upload = async d => {
-  if (!photo.data || !student() || photo.sent === d.phone) return;
+  if (!PHOTOS || !photo.data || !student() || photo.sent === d.phone) return;
   const r = await limit(fetch(PHOTOS, {method: 'POST', body: JSON.stringify({name: d.name, phone: d.phone, type: d.type, photo: photo.data.split(',')[1]})}), 90000);
   if (!(await r.json()).ok) throw 0; photo.sent = d.phone;
 };
@@ -300,21 +464,103 @@ const save = data => limit(fetch(FORM, {method: 'POST', mode: 'no-cors', credent
 
 async function send() {
   stopCam(); const data = Object.fromEntries(Object.keys(ENTRY).map(f => [f, value(f)])); data.phone = mobile(data.phone);
-  document.activeElement?.blur(); $('say').textContent = 'در حال ثبت'; form.classList.add('sending');
-  const b = orb.getBoundingClientRect(); orb.style.transform = `translateX(${innerWidth / 2 - b.left - b.width / 2}px)`;
-  const [ok] = await Promise.all([upload(data).then(() => save(data)).then(() => true, () => false), wait(1500)]);
-  if (ok) { form.classList.add('sent'); await wait(900); finish(data); }
-  form.classList.remove('sending', 'sent'); orb.style.transform = ''; 
-  if (!ok) { $('say').textContent = ''; show(LAST); tell('ثبت نشد؛ ارتباط برقرار نیست. نوشته‌های شما پاک نشده است، دوباره تلاش کنید.'); }
+  document.activeElement?.blur(); $('say').textContent = 'در حال ثبت'; form.classList.add('sending'); tell('send', ''); mood(2);
+  const [ok] = await Promise.all([LIVE ? upload(data).then(() => save(data)).then(() => true, () => false) : true, wait(1700)]);
+  form.classList.remove('sending');
+  if (ok) finish(); else { $('say').textContent = ''; mood(0); tell('send', 'ثبت نشد؛ ارتباط برقرار نیست. نوشته‌های شما پاک نشده است، دوباره تلاش کنید.'); }
 }
-function finish(d) {
-  $('sum').replaceChildren(...[d.name, d.phone, d.type + '، ' + $('fees').querySelector(':checked~b').textContent, d.course].map(t => { const b = document.createElement('bdi'); b.textContent = t; return b; }));
-  form.hidden = $('nav').hidden = true; $('done').hidden = false; $('say').textContent = 'ثبت‌نام انجام شد'; shine(1); $('doneTitle').focus({preventScroll: true}); scrollTo(0, 0);
+function finish() {
+  form.hidden = $('bar').hidden = true; $('brand').hidden = false; $('done').hidden = false; $('demo').hidden = LIVE; body.classList.remove('start'); body.classList.add('ended');
+  $('say').textContent = 'ثبت‌نام تکمیل شد'; panels(); push += 2; mood(1); $('doneTitle').focus({preventScroll: true}); scrollTo(0, 0);
 }
-$('again').addEventListener('click', () => { form.reset(); if (PHOTOS) setPhoto(''); openCard(); $('done').hidden = true; form.hidden = false; show(0); });
+$('again').addEventListener('click', () => { form.reset(); setPhoto(''); reveal(); $('done').hidden = true; form.hidden = false; far = 0; show(0); });
+
+/* ---------- about the course: it opens over the form, so nothing that was written is lost ---------- */
+/* the teacher: until a name is written here, this part is shown only in previews. photo is a file next to this page */
+const TEACHER = {name: 'محمدرضا تازه', role: 'فیلم‌بردار، تدوینگر و <bdi>AI Artist</bdi>', about: '۸ سال سابقه‌ی فیلم‌برداری و تدوین تیزرهای تبلیغاتی', photo: 'teacher.jpg', site: 'https://mrtazeh.framer.website/',
+  /* name, file (brand-….webp), width ÷ height */
+  brands: [['بانی‌مد', 'banimode', 1.037], ['اتاقک', 'otaghak', 2.458], ['DMBoard', 'dmboard', 3.751], ['hdm', 'hdm', 2.661], ['Sarmayex', 'sarmayex', 1.391], ['دیجی‌پی', 'digipay', 4.016], ['بیت‌پین', 'bitpin', 1.376], ['دیجی‌اکسپرس', 'digiexpress', 1.422], ['تارا', 'tara', 2.464], ['دیجی‌کالا', 'digikala', 1.445], ['CAN', 'can', 2.444], ['ازکی', 'azki', 4.612], ['عبیدی', 'obeidi', 2.952]]};
+/* name, logo, course: 1 the first, 2 the second, 3 both */
+const TOOLS = [
+  ['چت‌بات‌ها', [['ChatGPT', 'openai', 1], ['Claude', 'claude', 3]]],
+  ['ساخت تصویر', [['GPT Image', 'openai', 1], ['Nano Banana', 'nanobanana', 1], ['Seedream', 'bytedance', 1], ['Midjourney', 'midjourney', 1], ['Muse Image', '', 1]]],
+  ['ساخت ویدئو', [['Seedance 2.5', 'bytedance', 3], ['Kling', 'kling', 3], ['Muse Video', '', 3], ['HappyWan', '', 3]]],
+  ['سایت‌ها', [['Higgsfield', 'higgsfield', 1], ['Google Flow', '', 1]]],
+  ['سه‌بعدی و صدا', [['Blender', 'blender', 2], ['ElevenLabs', 'elevenlabs', 2]]]];
+const esc = s => s.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
+const ABOUT = {
+  syllabus: () => `<div class="tabs" role="tablist"><button type="button" role="tab" data-tab="0" aria-selected="true">دوره‌ی اول</button><button type="button" role="tab" data-tab="1" aria-selected="false">دوره‌ی دوم</button></div><div class="both" data-tab="0">${[1, 2].map(n => { const s = $('syl' + n).cloneNode(true); s.removeAttribute('id'); s.hidden = false; s.querySelectorAll('ol>li').forEach((l, i) => l.style.setProperty('--n', i + 1)); return s.outerHTML; }).join('')}</div>`,
+  tools: () => `<div class="kit">${TOOLS.map(([t, list], n) => `<section style="--n:${n}"><h3>${t}</h3><ul>${list.map(([name, logo, c]) => `<li class="tool">${logo ? `<svg aria-hidden="true"><use href="#l-${logo}"/></svg>` : `<em aria-hidden="true">${name[0]}</em>`}<b dir="ltr">${name}</b><small>${['', 'دوره‌ی اول', 'دوره‌ی دوم', 'هر دو دوره'][c]}</small></li>`).join('')}</ul></section>`).join('')}</div>`,
+  teacher: () => { const t = TEACHER; return `<div class="who"><figure><img src="${t.photo}" alt="${t.name}"></figure><div style="--n:1"><h3>${t.name}</h3><p class="role">${t.role}</p><p>${t.about}</p></div>
+    <section style="--n:2"><h4>سابقه‌ی فعالیت با برندهای زیر</h4><div class="brands">${t.brands.map(([n, f, r]) => `<img src="brand-${f}.webp" alt="${n}" style="--r:${r};--w:${Math.sqrt(r).toFixed(3)}">`).join('')}</div></section>
+    <a class="site" style="--n:3" href="${t.site}" target="_blank" rel="noopener">وب‌سایت مدرس<bdi>${new URL(t.site).host}</bdi></a></div>`; }
+};
+const box = $('aboutBox'); let from = null, closing = false, stepped = false;
+/* on a computer it unfolds out of the button that was pressed; on a phone it comes up from the bottom edge */
+function fold(back) {
+  if (calm.matches) return Promise.resolve();
+  const low = innerWidth < 900, b = from.getBoundingClientRect(), r = {x: box.offsetLeft, y: box.offsetTop}; box.style.transformOrigin = low ? '' : `${b.left + b.width / 2 - r.x}px ${b.top + b.height / 2 - r.y}px`;
+  const small = low ? {transform: 'translateY(100%)'} : {opacity: 0, transform: 'scale(.4)'}, full = {opacity: 1, transform: 'none'};
+  return box.animate(back ? [full, small] : [small, full], {duration: back ? 230 : low ? 460 : 520, easing: back ? 'cubic-bezier(.5,0,.8,.4)' : 'cubic-bezier(.16,.9,.24,1)', fill: back ? 'forwards' : 'none'}).finished.then(a => a, () => {});
+}
+function openAbout(kind, b) {
+  if (box.open) return; from = b; stopCam(); box.dataset.kind = kind; $('aboutTitle').textContent = b.getAttribute('aria-label'); $('aboutBody').innerHTML = ABOUT[kind]();
+  box.showModal(); $('aboutBody').scrollTop = 0; fold(); try { history.pushState({about: kind}, ''); stepped = true; } catch {}
+}
+async function closeAbout(byBack) {
+  if (!box.open || closing) return; closing = true; box.classList.add('away'); const a = await fold(true); box.close(); a?.cancel(); box.classList.remove('away');
+  if (stepped && byBack !== true) history.back(); stepped = false; setTimeout(() => closing = false, 60);
+}
+$('about').addEventListener('click', e => { const b = e.target.closest('button'); if (b && !busy()) openAbout(b.dataset.open, b); });
+$('aboutClose').addEventListener('click', closeAbout); box.addEventListener('cancel', e => { e.preventDefault(); closeAbout(); });
+box.addEventListener('click', e => {
+  if (e.target === box) return closeAbout(); const t = e.target.closest('.tabs button'); if (!t) return;
+  box.querySelector('.both').dataset.tab = t.dataset.tab; box.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', b === t)); $('aboutBody').scrollTop = 0;
+});
+/* the phone's Back button closes it instead of leaving the page */
+addEventListener('popstate', () => closeAbout(true));
+
+/* ---------- a few faint lines in the background; the 3D logos (icons.js) push them gently aside ---------- */
+const cv = $('waves'), cx = cv.getContext('2d'), sheet = {bumps: []}; let W = 0, H = 0, push = 0, phase = 0, icons = null;
+function size() {
+  const d = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0); calm.matches ? still() : waves(performance.now());
+}
+function waves(ms) {
+  const t = ms / 1000 * .11 + phase, bumps = sheet.bumps.filter(b => b.h > .1); cx.clearRect(0, 0, W, H); cx.beginPath();
+  for (let i = -3; i < H / 74 + 4; i++) for (let x = -10; x <= W + 20; x += bumps.length ? 12 : 20) {
+    let y = i * 74 + (x - W / 2) * .1 + Math.sin(x / 270 + i * .13 + t) * 40 + Math.sin(x / 128 - i * .11 - t * 1.4) * 15;
+    const at = y; for (const b of bumps) { const dx = x - b.x, dy = at - b.y, q = (dx * dx + dy * dy) / (2 * b.r * b.r); if (q < 6) y -= b.h * Math.exp(-q); }
+    x < 0 ? cx.moveTo(x, y) : cx.lineTo(x, y);
+  }
+  cx.strokeStyle = 'rgb(150 182 240/.06)'; cx.lineWidth = 1; cx.stroke();
+}
+const mood = v => { icons?.mood(v); if (calm.matches) still(); };
+/* with reduced motion everything is drawn once, at rest */
+function still() { if (icons) { icons.size(); icons.frame(9, 0); } waves(0); icons?.frame(9, 0); }
+
+/* one clock for both: the logos turn at full rate, the lines are redrawn 30 times a second */
+let lastWave = 0, lastMs = 0;
+function tick(ms) {
+  requestAnimationFrame(tick); const dt = Math.min(.033, (ms - lastMs) / 1000 || 0); lastMs = ms;
+  if (Math.abs(push) > .001) { const p = push * Math.min(1, dt * 2.6); push -= p; phase += p * .5; }
+  if (ms - lastWave > 32) { lastWave = ms; waves(ms); }
+  icons?.frame(dt, ms);
+}
+addEventListener('resize', size); size();
+if (!calm.matches) {
+  requestAnimationFrame(tick);
+  if (matchMedia('(hover: hover)').matches) addEventListener('pointermove', e => { const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5; icons?.point(x * 2, y * 2); }, {passive: true});
+  addEventListener('pointerdown', e => { if (e.target.closest('button,label,input,textarea,dialog,a')) return; const n = sheet.bumps.findIndex(b => Math.hypot(e.clientX - b.x, e.clientY - b.y) < b.s * .55); if (n >= 0) icons?.spin(n); });
+}
+/* the logos load after the page itself, so a slow connection never waits for them */
+const loadIcons = async () => {
+  try { icons = await (await import('./icons.js')).start({canvas: $('icons'), spot: $('spot'), sheet, calm: calm.matches}); new ResizeObserver(() => { icons.size(); if (calm.matches) still(); }).observe($('icons')); if (calm.matches) still(); }
+  catch { $('spot').classList.add('flat'); $('spot').innerHTML = ['openai', 'claude', 'higgsfield'].map(n => `<svg viewBox="0 0 24 24"><use href="#l-${n}"/></svg>`).join(''); }
+};
+const soon = () => (window.requestIdleCallback || setTimeout)(loadIcons); document.readyState === 'complete' ? soon() : addEventListener('load', soon);
 
 /* an open keyboard on iPhone does not shrink the page by itself */
-const fit = () => { const v = window.visualViewport; if (!v) return; const typing = innerHeight - v.height > 120; root.style.setProperty('--vh', typing ? v.height + 'px' : '100dvh'); if (typing) scrollTo(0, 0); };
+const fit = () => { const v = window.visualViewport; if (!v) return; root.style.setProperty('--vh', innerHeight - v.height > 120 ? v.height + 'px' : '100dvh'); };
 window.visualViewport?.addEventListener('resize', fit);
 show(0);
 }
