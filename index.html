@@ -347,7 +347,7 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)'), coarse = matchMedia
 const wait = ms => new Promise(r => setTimeout(r, calm.matches ? Math.min(ms, 200) : ms));
 
 /* answers are sent only from the real address; every other copy of this page is a preview and sends nothing */
-const LIVE = location.hostname === 'mohammad1110lar.github.io';
+const LIVE = location.hostname.endsWith('.github.io');
 /* where the photos are stored (a Google Apps Script address); while it is empty the real page asks for no photo */
 const PHOTOS = 'https://script.google.com/macros/s/AKfycbxzWuzceChBxt7d0TZse6Xv7CaHpzGc4YllpdgzGUphDf_R1oYkHnx4yizisFUMIVRo_g/exec', CARD = !!PHOTOS || !LIVE;
 /* the bank card that is paid to. The real page has the payment step only when the card and the storage address are both filled in */
