@@ -2,14 +2,16 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
+<!-- the browser runs only the script of this page itself (its fingerprint is written here by the build) and talks only to the form and the photo storage -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-lIlURR1F2azFjowXnQiMts8wM88CNBBTWk2N1UP7k3E='; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; connect-src 'self' https://docs.google.com https://script.google.com https://script.googleusercontent.com; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
-<title>ثبت‌نام دوره‌ی تولید محتوا با هوش مصنوعی</title>
+<title>ثبت‌نام ورکشاپ تولید محتوا با هوش مصنوعی</title>
 <meta name="description" content="انجمن علمی عکاسی دانشکده هنرهای زیبا، دانشگاه تهران. فرم ثبت‌نام دوره.">
-<meta property="og:title" content="ثبت‌نام دوره‌ی تولید محتوا با هوش مصنوعی">
+<meta property="og:title" content="ثبت‌نام ورکشاپ تولید محتوا با هوش مصنوعی">
 <meta property="og:description" content="انجمن علمی عکاسی دانشکده هنرهای زیبا، دانشگاه تهران">
 <meta name="theme-color" content="#07090e">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop stop-color='%235b48e0'/%3E%3Cstop offset='1' stop-color='%2349c4e2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='url(%23g)' stroke-width='8'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="fonts.css?v=2">
+<link rel="stylesheet" href="fonts.css?v=3">
 <style>
 /* one quiet look for every screen: flat surfaces, thin lines, one blue, no frames, no glow */
 :root{color-scheme:dark;--bg:#07090e;--ink:#f3f6fc;--soft:#98a3b8;--flat:#141924;--line:rgb(255 255 255/.09);--act:#2a66f5;--link:#7fabff;--bad:#ff9d94;--ease:cubic-bezier(.2,.8,.3,1)}
@@ -36,14 +38,15 @@ button{border:0;cursor:pointer}
 .about .short{display:none}
 #main,.step,#form{display:grid;gap:26px}
 .brand{font-size:14.5px;line-height:1.7;color:var(--soft)}.brand b{display:block;font-weight:500;color:#d3dbea}
-h1{font-weight:700;font-size:clamp(38px,4.3vw,62px);line-height:1.38;word-spacing:-.06em}h1 span{white-space:nowrap}
+/* both rows of the title run from one edge of the form to the other */
+.head{container-type:inline-size}h1{font-weight:700;font-size:calc(100cqi/7.93);line-height:1.4;word-spacing:-.06em}h1 span{display:block;white-space:nowrap;text-align:justify;text-align-last:justify}
 h2{font-weight:700;font-size:clamp(27px,2.5vw,36px);line-height:1.45;text-wrap:balance}
-.sub{margin-top:8px;font-size:17px;color:var(--soft)}
+.sub{margin-top:8px;white-space:nowrap;font-size:17px;color:var(--soft)}
 
 /* questions */
 .group{display:grid;gap:9px}
 .group>label:not(.opt),.lab{font-size:14.5px;font-weight:500;color:var(--soft)}
-.two{grid-template-columns:1fr 1fr}.three{grid-template-columns:repeat(3,1fr);gap:8px}.wide{grid-column:1/-1}
+.three{grid-template-columns:repeat(3,1fr);gap:8px}.wide{grid-column:1/-1}
 .box{display:block;width:100%;height:56px;padding:0 18px;border:0;border-radius:14px;outline:0;background:var(--flat);font-size:17px;caret-color:var(--link);transition:box-shadow .2s}
 textarea.box{height:104px;padding:14px 18px;line-height:1.8;resize:none}
 .box:focus{box-shadow:inset 0 0 0 2px var(--act)}
@@ -131,6 +134,8 @@ textarea.box{height:104px;padding:14px 18px;line-height:1.8;resize:none}
 .last{display:grid;gap:20px}
 .last .note{max-width:40ch;font-size:14.5px;color:var(--soft)}.last .main-note{font-size:17px;line-height:1.95;color:var(--ink)}.main-note span{display:block;text-wrap:balance}
 .demo{font-size:14.5px;color:var(--link)}
+.missing{max-width:44ch;padding:14px 18px;border-radius:14px;background:var(--flat);font-weight:500;line-height:1.9}
+.sending #e-send{color:var(--soft);text-align:center}
 .last .btn{justify-self:start;background:var(--flat);color:#e6ecf8}
 
 /* beside the form: the 3D logos, the steps, and what has been filled in so far */
@@ -194,7 +199,7 @@ textarea.box{height:104px;padding:14px 18px;line-height:1.8;resize:none}
 
 /* two columns of topics fit without scrolling on a usual laptop */
 @media(min-width:900px){.sheet .syl ol{margin-top:12px}.sheet .syl ol>li{padding-block:9px}.sheet .syl ol>li::before{top:9px}.sheet .syl ol ul{gap:0;margin-top:0;line-height:1.75}}
-@media(min-width:900px) and (max-height:760px){#main,.step,#form{gap:20px}h1{font-size:clamp(32px,3.2vw,44px)}h1 br{display:none}.scene{gap:30px}.rows div{min-height:40px;padding:6px 0}textarea.box{height:84px}}
+@media(min-width:900px) and (max-height:760px){#main,.step,#form{gap:20px}h1{line-height:1.3}.scene{gap:30px}.rows div{min-height:40px;padding:6px 0}textarea.box{height:84px}}
 /* a tablet held sideways: a little less for the form, so the step names stay on one line */
 @media(min-width:900px) and (max-width:1150px){.app{grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:20px 44px}.nav{gap:6px}.nav button{gap:5px;font-size:13.5px}.nav svg{width:14px;height:14px}}
 @media(min-width:1700px) and (min-height:900px){.app{max-width:1560px;grid-template-columns:minmax(0,540px) minmax(0,1fr)}.scene{max-width:720px}body{font-size:17px}}
@@ -208,7 +213,7 @@ textarea.box{height:104px;padding:14px 18px;line-height:1.8;resize:none}
   .spot{order:-1;height:92px;margin-bottom:18px}.spot canvas{inset:-70px -20px;width:calc(100% + 40px);height:calc(100% + 140px)}
   body:not(.start):not(.ended) .spot{display:none}
   .start .spot,.ended .spot{margin-top:auto}:is(.start,.ended) #main{margin-bottom:auto}
-  h1{font-size:clamp(31px,9.4vw,52px)}h2{font-size:clamp(25px,6.8vw,34px)}.sub{font-size:15.5px}
+  h2{font-size:clamp(25px,6.8vw,34px)}.sub{font-size:min(15.5px,calc((100vw - 42px)/23))}
   .start .step:first-child>div:first-child{text-align:center}
   .bar{display:grid;gap:10px}.bar .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:5px}
   .bar .seg i{height:3px;border-radius:2px;background:rgb(255 255 255/.11);position:relative;overflow:hidden}
@@ -227,7 +232,8 @@ textarea.box{height:104px;padding:14px 18px;line-height:1.8;resize:none}
 }
 @media(max-width:899px) and (max-height:700px){.spot{height:74px;margin-bottom:10px}.about{margin-bottom:12px}#main,.step,#form{gap:18px}}
 @media(min-width:600px) and (max-width:899px){.spot{height:150px;margin-bottom:26px}.about{margin-bottom:40px}}
-@media(max-width:899px) and (max-height:520px){.spot{display:none}.about{margin-bottom:6px}#main,.step,#form{gap:14px}.box:not(textarea),.opt,.btn{min-height:50px;height:auto}h1{font-size:32px}h2{font-size:23px}:is(h1,.sub) br{display:none}}
+@media(max-width:899px) and (max-height:600px){h1{line-height:1.3}}
+@media(max-width:899px) and (max-height:520px){.spot{display:none}.about{margin-bottom:6px}#main,.step,#form{gap:14px}.box:not(textarea),.opt,.btn{min-height:50px;height:auto}h1{font-size:32px}h1 span{display:inline}h2{font-size:23px}}
 @media(max-width:599px){.who{grid-template-columns:minmax(0,1fr);gap:20px}.who figure{aspect-ratio:4/3}.brands{--u:50px;gap:24px 26px}}
 @media(max-width:359px){.brands{--u:44px;gap:20px 22px}.who .site{display:grid;justify-content:start}.opt{padding-inline:14px;font-size:15px}.three .opt{padding-inline:6px;font-size:14px}.about button{padding:0 12px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -240,27 +246,15 @@ textarea.box{height:104px;padding:14px 18px;line-height:1.8;resize:none}
 <main class="app">
   <nav class="about" id="about" aria-label="درباره‌ی دوره"><button type="button" data-open="syllabus" aria-haspopup="dialog" aria-label="سرفصل‌های دوره"><span class="long">سرفصل‌های دوره</span><span class="short">سرفصل‌ها</span></button><button type="button" data-open="teacher" aria-haspopup="dialog" aria-label="آشنایی با مدرس"><span class="long">آشنایی با مدرس</span><span class="short">مدرس</span></button><button type="button" data-open="tools" aria-haspopup="dialog" aria-label="آشنایی با ابزارها"><span class="long">آشنایی با ابزارها</span><span class="short">ابزارها</span></button></nav>
   <div id="main">
-    <p class="brand" id="brand" hidden><b>تولید محتوا با هوش مصنوعی</b>انجمن علمی عکاسی دانشکده هنرهای زیبا، دانشگاه تهران</p>
+    <p class="brand" id="brand" hidden><b>ورکشاپ تولید محتوا با هوش مصنوعی</b>انجمن علمی عکاسی دانشکده هنرهای زیبا، دانشگاه تهران</p>
     <div class="bar" id="bar" hidden><div class="seg" id="seg" aria-hidden="true"></div><p id="count"></p></div>
 
     <form id="form" novalidate>
       <div class="step" data-name="مشخصات">
-        <div><h1><span>تولید محتوا</span> <br><span>با هوش مصنوعی</span></h1>
-        <p class="sub">انجمن علمی عکاسی، <br>دانشکده هنرهای زیبا، دانشگاه تهران</p></div>
+        <div class="head"><h1 aria-label="ورکشاپ تولید محتوا با هوش مصنوعی"><span aria-hidden="true">ورکشاپ تولید محتوا</span> <span aria-hidden="true">با هــوش مصنـوعی</span></h1>
+        <p class="sub">انجمن علمی عکاسی، دانشکده هنرهای زیبا، دانشگاه تهران</p></div>
         <div class="group"><label for="name">نام و نام خانوادگی</label><input class="box" id="name" name="name" autocomplete="name" maxlength="80" enterkeyhint="next" aria-describedby="e-name"><p class="err" id="e-name" role="alert"></p></div>
         <div class="group"><label for="phone">شماره‌ی تلگرام</label><input class="box" id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="09xxxxxxxxx" enterkeyhint="next" aria-describedby="e-phone"><p class="err" id="e-phone" role="alert"></p></div>
-      </div>
-
-      <div class="step" data-name="تحصیلات" hidden>
-        <h2 tabindex="-1">رشته و مقطع</h2>
-        <div class="group"><label for="major">رشته‌ی تحصیلی</label><input class="box" id="major" name="major" maxlength="80" enterkeyhint="next" aria-describedby="e-major"><p class="err" id="e-major" role="alert"></p></div>
-        <div class="group two" role="radiogroup" aria-labelledby="l-grade" aria-describedby="e-grade"><p class="lab wide" id="l-grade">مقطع</p>
-          <label class="opt"><input type="radio" name="grade" value="کاردانی"><i></i><span>کاردانی</span></label>
-          <label class="opt"><input type="radio" name="grade" value="کارشناسی"><i></i><span>کارشناسی</span></label>
-          <label class="opt"><input type="radio" name="grade" value="کارشناسی ارشد"><i></i><span>کارشناسی ارشد</span></label>
-          <label class="opt"><input type="radio" name="grade" value="دکترا"><i></i><span>دکترا</span></label>
-          <label class="opt wide"><input type="radio" name="grade" value="دانشجو نیستم"><i></i><span>دانشجو نیستم</span></label>
-          <p class="err wide" id="e-grade" role="alert"></p></div>
       </div>
 
       <div class="step" data-name="تجربه" hidden>
@@ -318,6 +312,7 @@ textarea.box{height:104px;padding:14px 18px;line-height:1.8;resize:none}
     <section class="last" id="done" hidden>
       <h2 id="doneTitle" tabindex="-1">ثبت‌نام تکمیل شد</h2>
       <p class="demo" id="demo" hidden>این نسخه پیش‌نمایش است و چیزی ارسال نشد.</p>
+      <p class="missing" id="missing" hidden></p>
       <p class="note main-note"><span>با تشکر از ثبت‌نام شما</span><span>به محض تأیید، لینک کانال تلگرام دوره برایتان ارسال خواهد شد.</span></p>
       <p class="help"><span>پشتیبانی تلگرام</span><a href="https://t.me/Diktator_y" target="_blank" rel="noopener" dir="ltr">@Diktator_y</a><a href="https://t.me/+989393776488" target="_blank" rel="noopener" dir="ltr">+98 939 377 6488</a></p>
       <button class="btn ghost" id="again" type="button">ثبت‌نام نفر بعدی</button>
@@ -348,6 +343,8 @@ const wait = ms => new Promise(r => setTimeout(r, calm.matches ? Math.min(ms, 20
 
 /* answers are sent only from the real address; every other copy of this page is a preview and sends nothing */
 const LIVE = location.hostname.endsWith('.github.io');
+/* the real page is never shown inside another site, where something else could be laid over the card number */
+if (LIVE && self !== top) { root.hidden = true; try { top.location = location.href; } catch {} }
 /* where the photos are stored (a Google Apps Script address); while it is empty the real page asks for no photo */
 const PHOTOS = 'https://script.google.com/macros/s/AKfycbxzWuzceChBxt7d0TZse6Xv7CaHpzGc4YllpdgzGUphDf_R1oYkHnx4yizisFUMIVRo_g/exec', CARD = !!PHOTOS || !LIVE;
 /* the bank card that is paid to. The real page has the payment step only when the card and the storage address are both filled in */
@@ -361,9 +358,9 @@ const PRICE = {
 
 /* ---------- questions ---------- */
 if (!PAYS) $('payStep').remove();
-const STEPS = [['name', 'phone'], ['major', 'grade'], ['skill', 'note'], ['type', 'course', 'card'], ...(PAYS ? [['receipt']] : [])], COURSE = 3;
+const STEPS = [['name', 'phone'], ['skill', 'note'], ['type', 'course', 'card'], ...(PAYS ? [['receipt']] : [])], COURSE = 2;
 const steps = [...form.querySelectorAll('.step')], LAST = steps.length - 1;
-const ask = {type: 'یکی از سه گزینه را انتخاب کنید.', name: 'نام و نام خانوادگی را بنویسید.', phone: 'شماره باید ۱۱ رقم باشد و با ۰۹ شروع شود.', major: 'رشته‌ی تحصیلی را بنویسید.', grade: 'مقطع را انتخاب کنید.', course: 'یکی از دوره‌ها را انتخاب کنید.', skill: 'یکی از گزینه‌ها را انتخاب کنید.', card: 'عکس کارت دانشجویی را اضافه کنید.', ...(PAYS && {receipt: 'عکس رسید را اضافه کنید.'})};
+const ask = {type: 'یکی از سه گزینه را انتخاب کنید.', name: 'نام و نام خانوادگی را بنویسید.', phone: 'شماره باید ۱۱ رقم باشد و با ۰۹ شروع شود.', course: 'یکی از دوره‌ها را انتخاب کنید.', skill: 'یکی از گزینه‌ها را انتخاب کنید.', card: 'عکس کارت دانشجویی را اضافه کنید.', ...(PAYS && {receipt: 'عکس رسید را اضافه کنید.'})};
 steps.forEach(s => [...s.children].forEach((c, i) => c.style.setProperty('--i', i)));
 
 const latin = s => s.replace(/[۰-۹]/g, d => d.charCodeAt(0) - 1776).replace(/[٠-٩]/g, d => d.charCodeAt(0) - 1632);
@@ -375,7 +372,7 @@ const type = () => form.elements.type.value, student = () => type().startsWith('
 const price = () => { const p = PRICE[type()]?.[[...form.elements.course].findIndex(c => c.checked)]; return p ? p.toLocaleString('fa-IR') + ' تومان' : ''; };
 const value = f => (form.elements[f].value || '').trim();
 const cardMissing = () => CARD && student() && !photo.data;
-const good = f => { if (!ask[f]) return true; if (f === 'card') return !cardMissing(); if (f === 'receipt') return !!receipt.data; const v = value(f); return f === 'phone' ? !!mobile(v) : f === 'name' ? v.length > 2 : f === 'grade' ? !!v && !(student() && v === 'دانشجو نیستم') : !!v; };
+const good = f => { if (!ask[f]) return true; if (f === 'card') return !cardMissing(); if (f === 'receipt') return !!receipt.data; const v = value(f); return f === 'phone' ? !!mobile(v) : f === 'name' ? v.length > 2 : !!v; };
 const valid = i => STEPS[i].every(good);
 const tell = (f, text) => { $('e-' + f).textContent = text; if (form.elements[f]?.classList?.contains('box')) form.elements[f].setAttribute('aria-invalid', !!text); };
 
@@ -411,8 +408,6 @@ function show(i, errors) {
   $('brand').hidden = $('bar').hidden = $('prev').hidden = !i;
   $('nextText').textContent = !i ? 'شروع ثبت‌نام' : i === LAST ? 'ثبت‌نام' : i === COURSE ? 'ادامه و پرداخت' : 'بعدی';
   Object.keys(ask).forEach(f => tell(f, '')); tell('send', ''); if (errors) complain(); if (i !== COURSE) stopCam(); if (PAYS && i > COURSE) deal();
-  /* who said they are not a student is not asked again */
-  if (i === COURSE && !type() && value('grade') === 'دانشجو نیستم') form.elements.type.value = 'غیردانشجو';
   panels(); mood(0);
   if (!calm.matches) side.forEach((e, k) => { const d = were[k] - e.getBoundingClientRect().top - scrollY; if (d && e.offsetWidth) e.animate([{translate: `0 ${d}px`}, {translate: '0 0'}], {duration: 620, easing: 'cubic-bezier(.2,.8,.3,1)'}); });
   if (!i && !errors) return;
@@ -483,9 +478,11 @@ function setPhoto(data) {
   if (data) tell('card', '');
 }
 function shrinkTo(src, w, h) {
-  const k = Math.min(1, 1600 / Math.max(w, h)), c = document.createElement('canvas'); c.width = Math.round(w * k); c.height = Math.round(h * k);
+  const k = Math.min(1, 1500 / Math.max(w, h)), c = document.createElement('canvas'); c.width = Math.round(w * k); c.height = Math.round(h * k);
   c.getContext('2d').drawImage(src, 0, 0, c.width, c.height);
-  return c.toDataURL('image/jpeg', .85);
+  /* about 1 MB at most, so storing stays quick when many people sign up together */
+  let q = .82, data; do { data = c.toDataURL('image/jpeg', q); q -= .14; } while (data.length > 1.4e6 && q > .3);
+  return data;
 }
 async function takeFile(e, field, set) {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return; tell(field, '');
@@ -552,21 +549,40 @@ const store = async (p, kind, d) => {
   const r = await limit(fetch(PHOTOS, {method: 'POST', body: JSON.stringify({kind, name: d.name, phone: d.phone, type: d.type, course: d.course, photo: p.data.split(',')[1]})}), 90000);
   if (!(await r.json()).ok) throw 0; p.sent = d.phone;
 };
-const upload = d => Promise.all([student() && store(photo, 'card', d), PAYS && store(receipt, 'receipt', d)]);
+/* a busy server or a weak connection gets three more tries, each after a longer and uneven pause, so that many people do not come back at the same moment.
+   Once a photo has failed every time, what follows is tried twice only: without a connection the message must not take a minute */
+const nap = ms => new Promise(r => setTimeout(r, ms));
+async function retry(job, end, more = 3) {
+  for (let n = 0; ; n++) try { return await job(); } catch (e) { if (n >= more || !navigator.onLine || performance.now() > end) throw e; await nap(1800 * 2.3 ** n * (.6 + Math.random() * .8)); }
+}
+/* one photo after the other, which leaves room for others; returns the names of the photos that could not be stored */
+async function upload(d) {
+  const end = performance.now() + 75000, missing = [];
+  for (const [p, kind, title] of [[student() && photo, 'card', 'کارت دانشجویی'], [PAYS && receipt, 'receipt', 'رسید کارت به کارت']]) if (p) await retry(() => store(p, kind, d), end, missing.length ? 1 : 3).catch(() => missing.push(title));
+  return missing;
+}
 
 /* answers go to the Google Form; its reply cannot be read from another site, only a failed connection can */
 const FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSe-vWh3uFB8Fk6BOb-abDPKPa-cxuLQ2CzE9AYP_gm8ia0KIw/formResponse';
-const ENTRY = {type: 1206393601, name: 1597839487, phone: 1942701439, major: 246711860, grade: 420346942, course: 1006284103, skill: 31443398, note: 1535177639};
+const ENTRY = {type: 1206393601, name: 1597839487, phone: 1942701439, course: 1006284103, skill: 31443398, note: 1535177639};
 const save = data => limit(fetch(FORM, {method: 'POST', mode: 'no-cors', credentials: 'omit', body: new URLSearchParams(Object.entries(ENTRY).map(([f, id]) => ['entry.' + id, data[f]]))}), 25000);
 
+/* the answers are kept even when a photo is not: the note in the form then says which one is missing, and the last page asks for it */
+async function deliver(d) {
+  const missing = await upload(d); if (missing.length) d = {...d, note: `[${missing.join(' و ')} آپلود نشد] ${d.note}`};
+  await retry(() => save(d), performance.now() + 30000, missing.length ? 1 : 3); return missing;
+}
+addEventListener('beforeunload', e => { if (busy()) e.preventDefault(); });
 async function send() {
   stopCam(); const data = Object.fromEntries(Object.keys(ENTRY).map(f => [f, value(f)])); data.phone = mobile(data.phone);
   document.activeElement?.blur(); $('say').textContent = 'در حال ثبت'; form.classList.add('sending'); tell('send', ''); mood(2);
-  const [ok] = await Promise.all([LIVE ? upload(data).then(() => save(data)).then(() => true, () => false) : true, wait(1700)]);
+  const slow = setTimeout(() => tell('send', 'در حال ارسال؛ لطفاً صفحه را نبندید.'), 6000);
+  const [missing] = await Promise.all([LIVE ? deliver(data).catch(() => null) : [], wait(1700)]); clearTimeout(slow); tell('send', '');
   form.classList.remove('sending');
-  if (ok) finish(); else { $('say').textContent = ''; mood(0); tell('send', 'ثبت نشد؛ ارتباط برقرار نیست. نوشته‌های شما پاک نشده است، دوباره تلاش کنید.'); }
+  if (missing) finish(missing); else { $('say').textContent = ''; mood(0); tell('send', 'ثبت نشد؛ ارتباط برقرار نیست. نوشته‌های شما پاک نشده است، دوباره تلاش کنید.'); }
 }
-function finish() {
+function finish(missing) {
+  $('missing').hidden = !missing.length; $('missing').textContent = `${missing.join(' و ')} به دلیل شلوغی دریافت نشد. لطفاً عکس آن را در تلگرام برای پشتیبانی بفرستید.`;
   form.hidden = $('bar').hidden = true; $('brand').hidden = false; $('done').hidden = false; $('demo').hidden = LIVE; body.classList.remove('start'); body.classList.add('ended');
   $('say').textContent = 'ثبت‌نام تکمیل شد'; panels(); push += 2; mood(1); $('doneTitle').focus({preventScroll: true}); scrollTo(0, 0);
 }
