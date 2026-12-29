@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- the browser runs only the script of this page itself (its fingerprint is written here by the build) and talks only to the form and the photo storage -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-ysov/OKF3ZD6hi8isMxVp1Rn16WA/cZCuccC7rNL63g='; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; connect-src 'self' https://docs.google.com https://script.google.com https://script.googleusercontent.com; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Fk9lcv7qBbODqHCU+H5RmcSpfM9ngxfUPf5SAkE4+s8='; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; connect-src 'self' https://docs.google.com https://script.google.com https://script.googleusercontent.com; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
 <title>ثبت‌نام ورکشاپ تولید محتوا با هوش مصنوعی</title>
 <meta name="description" content="انجمن علمی عکاسی دانشکده هنرهای زیبا، دانشگاه تهران. فرم ثبت‌نام دوره.">
@@ -612,7 +612,7 @@ $('again').addEventListener('click', () => { form.reset(); setPhoto(''); if (PAY
 /* the teacher: until a name is written here, this part is shown only in previews. photo is a file next to this page */
 const TEACHER = {name: 'محمدرضا تازه', role: 'فیلم‌بردار، تدوینگر و <bdi>AI Artist</bdi>', about: '۸ سال سابقه‌ی فیلم‌برداری و تدوین تیزرهای تبلیغاتی', photo: 'teacher.jpg', site: 'https://mrtazeh.framer.website/',
   /* name, file (brand-….webp), width ÷ height */
-  brands: [['بانی‌مد', 'banimode', 1.037], ['اتاقک', 'otaghak', 2.458], ['DMBoard', 'dmboard', 3.751], ['hdm', 'hdm', 2.661], ['Sarmayex', 'sarmayex', 1.391], ['بیت‌پین', 'bitpin', 1.376], ['دیجی‌اکسپرس', 'digiexpress', 1.422], ['تارا', 'tara', 2.464], ['دیجی‌کالا', 'digikala', 1.445], ['CAN', 'can', 2.444], ['ازکی', 'azki', 4.612], ['عبیدی', 'obeidi', 2.952]]};
+  brands: [['بانی‌مد', 'banimode', 1.037], ['اتاقک', 'otaghak', 2.458], ['DMBoard', 'dmboard', 3.751], ['hdm', 'hdm', 2.661], ['Sarmayex', 'sarmayex', 1.391], ['بیت‌پین', 'bitpin', 1.376], ['دیجی‌اکسپرس', 'digiexpress', 1.422], ['تارا', 'tara', 2.464], ['دیجی‌کالا', 'digikala', 1.445], ['CAN', 'can', 2.444], ['ازکی', 'azki', 4.612], ['مهروماه', 'mehromah', 0.737]]};
 /* name, logo, course: 1 the first, 2 the second, 3 both */
 const TOOLS = [
   ['چت‌بات‌ها', [['ChatGPT', 'openai', 1], ['Claude', 'claude', 3]]],
